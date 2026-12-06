@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="theme-history">
   <svg class="sprite" aria-hidden="true" focusable="false">
     <symbol id="sub" viewBox="0 0 520 220">
       <path fill="#0a1722" stroke="#9aafbb" stroke-width="1.3" stroke-linejoin="round" d="M34 126 C54 103 98 87 158 79 C246 67 356 68 434 84 C472 92 500 106 509 122 C515 133 510 145 497 153 C462 175 390 185 288 185 C194 185 108 177 64 161 C38 152 24 140 34 126 Z"/>
@@ -38,6 +38,12 @@
   <div class="atmosphere" aria-hidden="true">
     <div class="atmosphere__depth"></div>
     <div class="atmosphere__haze"></div>
+    <div class="atmosphere__theme"></div>
+    <div class="sonar" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
     <div class="particles" id="particles"></div>
     <div class="grain"></div>
     <div class="scanlines"></div>
@@ -79,7 +85,7 @@
   <nav class="dots" id="dots" aria-label="Главы презентации"></nav>
 
   <main class="deck" id="deck">
-    <section class="slide is-active" data-chapter="01 · Пролог" data-transition="soft" aria-label="Глава 1">
+    <section class="slide is-active" data-chapter="01 · Пролог" data-theme="history" data-transition="soft" aria-label="Глава 1">
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <g stroke="#9fb3bf" stroke-opacity=".1">
@@ -124,7 +130,7 @@
       </div>
     </section>
 
-    <section class="slide slide--reverse" data-chapter="02 · К-141" data-transition="dive" aria-label="Глава 2" aria-hidden="true">
+    <section class="slide slide--reverse" data-chapter="02 · К-141" data-theme="history" data-transition="dive" aria-label="Глава 2" aria-hidden="true">
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
@@ -170,7 +176,7 @@
       </div>
     </section>
 
-    <section class="slide" data-chapter="03 · Курс" data-transition="soft" aria-label="Глава 3" aria-hidden="true">
+    <section class="slide" data-chapter="03 · Курс" data-theme="history" data-transition="soft" aria-label="Глава 3" aria-hidden="true">
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <g stroke="#9fb3bf" stroke-opacity=".08">
@@ -223,7 +229,8 @@
       </div>
     </section>
 
-    <section class="slide slide--reverse" data-chapter="04 · Учения" data-transition="soft" aria-label="Глава 4" aria-hidden="true">
+    <section class="slide slide--reverse" data-chapter="04 · Учения" data-theme="history" data-transition="soft" aria-label="Глава 4" aria-hidden="true">
+      <div class="tragedy-beam" aria-hidden="true"><span></span></div>
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
@@ -271,7 +278,8 @@
       </div>
     </section>
 
-    <section class="slide" data-chapter="05 · Взрыв" data-transition="flash" aria-label="Глава 5" aria-hidden="true">
+    <section class="slide" data-chapter="05 · Взрыв" data-theme="explosion" data-transition="flash" aria-label="Глава 5" aria-hidden="true">
+      <div class="tragedy-beam" aria-hidden="true"><span></span></div>
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
@@ -321,7 +329,8 @@
       </div>
     </section>
 
-    <section class="slide slide--reverse" data-chapter="06 · Тишина" data-transition="soft" aria-label="Глава 6" aria-hidden="true">
+    <section class="slide slide--reverse" data-chapter="06 · Тишина" data-theme="history" data-transition="soft" aria-label="Глава 6" aria-hidden="true">
+      <div class="tragedy-beam" aria-hidden="true"><span></span></div>
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <g fill="none" stroke="#a9bcc7" stroke-opacity=".32">
@@ -370,7 +379,7 @@
       </div>
     </section>
 
-    <section class="slide" data-chapter="07 · Спасение" data-transition="soft" aria-label="Глава 7" aria-hidden="true">
+    <section class="slide" data-chapter="07 · Спасение" data-theme="history" data-transition="soft" aria-label="Глава 7" aria-hidden="true">
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <g fill="none" stroke="#a9bcc7" stroke-opacity=".34">
@@ -423,7 +432,7 @@
       </div>
     </section>
 
-    <section class="slide slide--reverse" data-chapter="08 · 118" data-transition="glitch" aria-label="Глава 8" aria-hidden="true">
+    <section class="slide slide--reverse" data-chapter="08 · 118" data-theme="memorial" data-transition="glitch" aria-label="Глава 8" aria-hidden="true">
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
@@ -463,7 +472,7 @@
       </div>
     </section>
 
-    <section class="slide" data-chapter="09 · Память" data-transition="fade" aria-label="Глава 9" aria-hidden="true">
+    <section class="slide" data-chapter="09 · Память" data-theme="memorial" data-transition="fade" aria-label="Глава 9" aria-hidden="true">
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>

@@ -86,6 +86,7 @@ button {
   position: absolute;
   left: -12vw;
   bottom: -24vh;
+  z-index: 0;
   width: 124vw;
   height: 82vh;
   border-radius: 50%;
@@ -96,10 +97,60 @@ button {
   will-change: transform;
 }
 
-.particles {
+.atmosphere__theme {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(80% 65% at 50% 105%, rgba(30, 86, 124, .34), transparent 72%);
+  transition: opacity 1.4s ease;
+  will-change: opacity;
+}
+
+body.theme-memorial .atmosphere__theme {
+  opacity: 1;
+}
+
+body.theme-explosion .atmosphere__theme {
+  background: #000;
+  opacity: 1;
+  transition: opacity .18s linear;
+}
+
+.sonar {
   position: absolute;
   inset: 0;
   z-index: 2;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sonar span {
+  grid-area: 1 / 1;
+  width: 28vmin;
+  height: 28vmin;
+  border: 1px solid rgba(190, 213, 226, .1);
+  border-radius: 50%;
+  opacity: 0;
+  animation: sonarPulse 16s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.sonar span:nth-child(2) {
+  animation-delay: -5.33s;
+}
+
+.sonar span:nth-child(3) {
+  animation-delay: -10.66s;
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
   overflow: hidden;
 }
 
@@ -120,7 +171,7 @@ button {
 .grain {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 4;
   opacity: .065;
   mix-blend-mode: screen;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
@@ -129,7 +180,7 @@ button {
 .scanlines {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 4;
   opacity: .55;
   background: repeating-linear-gradient(0deg, rgba(210, 222, 228, .022) 0 1px, transparent 1px 3px);
 }
@@ -137,7 +188,7 @@ button {
 .vignette {
   position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: 5;
   background:
     radial-gradient(120% 95% at 50% 42%, transparent 28%, rgba(0, 0, 0, .52) 74%, rgba(0, 0, 0, .92) 100%);
 }
@@ -438,6 +489,36 @@ button {
   height: 100%;
 }
 
+.tragedy-beam {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tragedy-beam span {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  width: 72vw;
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(122, 43, 43, .46) 38%,
+    rgba(190, 70, 70, .7) 52%,
+    rgba(122, 43, 43, .34) 64%,
+    transparent);
+  box-shadow: 0 0 10px rgba(122, 43, 43, .22);
+  transform: translate3d(-120vw, 14vh, 0) rotate(-6deg);
+  will-change: transform, opacity;
+}
+
+.slide.is-active .tragedy-beam span {
+  animation: laserSweep 14s linear infinite;
+}
+
 .slide__inner {
   position: relative;
   z-index: 2;
@@ -543,7 +624,7 @@ button {
 }
 
 .slide.is-active .char {
-  animation: charIn .001s steps(1, start) var(--cd, 0s) both;
+  animation: charIn .5s cubic-bezier(.16, .7, .2, 1) var(--cd, 0s) both;
 }
 
 .slide__text {
@@ -769,7 +850,7 @@ button {
 
 .fx-flash-layer {
   z-index: 84;
-  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #eef3f5 26%, #c9d5dc 56%, rgba(180, 195, 204, 0) 86%);
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #ffffff 42%, #eef2f4 100%);
 }
 
 body.fx-dive .slide.is-active .slide__inner {
@@ -781,11 +862,11 @@ body.fx-dive .slide.is-active .slide__visual svg {
 }
 
 body.fx-flash .fx-flash-layer {
-  animation: flashBurst 1.2s ease-out both;
+  animation: flashBurst .95s ease-out both;
 }
 
 body.fx-flash .deck {
-  animation: flashPunch 1.2s ease-out both;
+  animation: flashPunch .95s ease-out both;
 }
 
 body.fx-glitch .deck {
@@ -828,9 +909,47 @@ body.fx-fade .slide.is-active .slide__inner {
 @keyframes charIn {
   0% {
     opacity: 0;
+    filter: blur(7px);
+    transform: translate3d(0, .12em, 0);
   }
   100% {
     opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sonarPulse {
+  0% {
+    transform: scale(.18);
+    opacity: 0;
+  }
+  8% {
+    opacity: .09;
+  }
+  70% {
+    opacity: .03;
+  }
+  100% {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+
+@keyframes laserSweep {
+  0% {
+    transform: translate3d(-120vw, 14vh, 0) rotate(-6deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: .22;
+  }
+  82% {
+    opacity: .16;
+  }
+  100% {
+    transform: translate3d(120vw, -14vh, 0) rotate(-6deg);
+    opacity: 0;
   }
 }
 
@@ -898,14 +1017,17 @@ body.fx-fade .slide.is-active .slide__inner {
   0% {
     opacity: 0;
   }
-  6% {
-    opacity: .96;
+  5% {
+    opacity: 1;
   }
-  16% {
-    opacity: .7;
+  14% {
+    opacity: 1;
   }
-  38% {
-    opacity: .18;
+  26% {
+    opacity: .28;
+  }
+  34% {
+    opacity: 0;
   }
   100% {
     opacity: 0;

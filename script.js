@@ -15,7 +15,9 @@
 
   const FX_CLASSES = ["fx-dive", "fx-flash", "fx-glitch", "fx-fade"];
   const FX_DURATIONS = { dive: 2600, flash: 1500, glitch: 1400, fade: 3600 };
+  const THEME_CLASSES = ["theme-history", "theme-memorial", "theme-explosion"];
   const TYPE_STEP = 0.045;
+  const CHAR_DURATION = 0.5;
   const TITLE_START = 0.42;
 
   const pad = (value) => String(value).padStart(2, "0");
@@ -106,7 +108,7 @@
       const titleTicks = prepareTypewriter(title, TITLE_START);
       const leadStart = TITLE_START + titleTicks * TYPE_STEP + 0.28;
       const leadTicks = prepareTypewriter(lead, leadStart);
-      const restDelay = leadStart + leadTicks * TYPE_STEP + 0.14;
+      const restDelay = leadStart + leadTicks * TYPE_STEP + CHAR_DURATION + 0.12;
 
       if (rest) rest.style.setProperty("--d", `${restDelay.toFixed(2)}s`);
       if (meta) meta.style.setProperty("--d", `${(restDelay + 0.32).toFixed(2)}s`);
@@ -152,6 +154,12 @@
       slide.classList.toggle("is-active", isActive);
       slide.setAttribute("aria-hidden", isActive ? "false" : "true");
     });
+
+    const themeClass = `theme-${slides[current].dataset.theme || "history"}`;
+    if (!document.body.classList.contains(themeClass)) {
+      THEME_CLASSES.forEach((className) => document.body.classList.remove(className));
+      document.body.classList.add(themeClass);
+    }
 
     dots.forEach((dot, index) => {
       const isActive = index === current;
@@ -247,7 +255,7 @@
       const delay = (-Math.random() * 40).toFixed(1);
       const driftX = (Math.random() * 120 - 60).toFixed(0);
       const driftY = (Math.random() * 150 - 75).toFixed(0);
-      const opacity = (0.1 + Math.random() * 0.36).toFixed(2);
+      const opacity = "0.2";
       const blur = Math.random() > 0.7 ? "1.8px" : "0px";
 
       particle.className = "particle";
