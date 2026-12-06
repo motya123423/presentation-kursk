@@ -142,138 +142,6 @@ button {
     radial-gradient(120% 95% at 50% 42%, transparent 28%, rgba(0, 0, 0, .52) 74%, rgba(0, 0, 0, .92) 100%);
 }
 
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  padding: clamp(24px, 5vw, 64px);
-  background:
-    radial-gradient(72% 56% at 50% 42%, rgba(14, 33, 48, .62), transparent 72%),
-    linear-gradient(180deg, #020304 0%, #04090e 56%, #081826 100%);
-  transition: opacity 1.2s ease, visibility 0s linear 1.2s;
-}
-
-.intro::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .05;
-  mix-blend-mode: screen;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-}
-
-.intro::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(90% 80% at 50% 45%, transparent 40%, rgba(0, 0, 0, .55) 100%);
-}
-
-.intro.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.intro__inner {
-  position: relative;
-  z-index: 2;
-  width: min(780px, 100%);
-}
-
-.intro__meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: clamp(28px, 5vh, 56px);
-  font-family: var(--font-display);
-  font-size: clamp(.54rem, .66vw, .64rem);
-  letter-spacing: .3em;
-  text-transform: uppercase;
-  color: rgba(159, 173, 182, .6);
-}
-
-.intro__title {
-  margin: 0 0 clamp(20px, 3vh, 32px);
-  font-family: var(--font-display);
-  font-size: clamp(3.3rem, 8vw, 7.4rem);
-  font-weight: 700;
-  line-height: .86;
-  letter-spacing: .01em;
-  text-transform: uppercase;
-  color: #e8edf0;
-  text-shadow: 0 4px 60px rgba(0, 0, 0, .8);
-}
-
-.intro__title span {
-  display: block;
-  font-weight: 400;
-  color: #9fadb6;
-}
-
-.intro__text {
-  max-width: 38ch;
-  margin: 0 0 clamp(30px, 5vh, 52px);
-  font-size: clamp(1rem, 1.2vw, 1.18rem);
-  font-weight: 300;
-  line-height: 1.78;
-  color: #8b989f;
-}
-
-.intro__button {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 24px;
-  border: 1px solid rgba(176, 193, 202, .28);
-  border-radius: 2px;
-  background: rgba(8, 14, 19, .5);
-  color: #dbe2e6;
-  font-family: var(--font-display);
-  font-size: clamp(.6rem, .72vw, .68rem);
-  font-weight: 700;
-  letter-spacing: .26em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition:
-    color .4s ease,
-    border-color .4s ease,
-    background .4s ease;
-}
-
-.intro__button:hover {
-  color: #f2f5f6;
-  border-color: rgba(205, 218, 226, .68);
-  background: rgba(17, 28, 37, .72);
-}
-
-.intro__button:focus-visible {
-  outline: 1px solid rgba(220, 229, 234, .85);
-  outline-offset: 4px;
-}
-
-.intro__button-mark {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--blood);
-  box-shadow: 0 0 8px rgba(122, 43, 43, .55);
-  animation: recPulse 4.2s ease-in-out infinite;
-}
-
-.intro__note {
-  margin: 16px 0 0;
-  font-family: var(--font-display);
-  font-size: .52rem;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  color: rgba(143, 157, 165, .4);
-}
-
 .viewfinder {
   position: fixed;
   inset: 0;
@@ -727,16 +595,6 @@ button {
 
 .slide.is-active .reveal {
   animation: develop 1.9s cubic-bezier(.19, .66, .22, 1) var(--d, 0s) both;
-}
-
-body.is-intro .slide .reveal {
-  opacity: 0;
-  animation: none;
-}
-
-body.is-intro .slide .char {
-  opacity: 0;
-  animation: none;
 }
 
 .hud {
@@ -1263,29 +1121,6 @@ body.fx-fade .slide.is-active .slide__inner {
 }
 
 @media (max-width: 640px) {
-  .intro {
-    padding: 22px;
-  }
-
-  .intro__meta {
-    margin-bottom: 30px;
-    letter-spacing: .22em;
-  }
-
-  .intro__title {
-    font-size: clamp(2.9rem, 13vw, 4.6rem);
-  }
-
-  .intro__text {
-    font-size: .98rem;
-  }
-
-  .intro__button {
-    width: 100%;
-    justify-content: center;
-    letter-spacing: .2em;
-  }
-
   .topbar {
     padding: 14px 18px;
   }
@@ -1435,9 +1270,5 @@ body.fx-fade .slide.is-active .slide__inner {
   .reveal {
     opacity: 1 !important;
     animation: none !important;
-  }
-
-  .intro {
-    transition-duration: .001ms !important;
   }
 }

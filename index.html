@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="is-intro">
+<body>
   <svg class="sprite" aria-hidden="true" focusable="false">
     <symbol id="sub" viewBox="0 0 520 220">
       <path fill="#0a1722" stroke="#9aafbb" stroke-width="1.3" stroke-linejoin="round" d="M34 126 C54 103 98 87 158 79 C246 67 356 68 434 84 C472 92 500 106 509 122 C515 133 510 145 497 153 C462 175 390 185 288 185 C194 185 108 177 64 161 C38 152 24 140 34 126 Z"/>
@@ -42,22 +42,6 @@
     <div class="grain"></div>
     <div class="scanlines"></div>
     <div class="vignette"></div>
-  </div>
-
-  <div class="intro" id="intro">
-    <div class="intro__inner">
-      <div class="intro__meta">
-        <span class="rec-dot"></span>
-        <span>Документальная хроника · 2000</span>
-      </div>
-      <p class="intro__title">Гибель<br><span>АПЛ «Курск»</span></p>
-      <p class="intro__text">Девять глав о тишине, глубине и памяти.</p>
-      <button class="intro__button" id="start-button" type="button">
-        <span class="intro__button-mark" aria-hidden="true"></span>
-        Нажмите, чтобы начать
-      </button>
-      <p class="intro__note">Звук включится после нажатия</p>
-    </div>
   </div>
 
   <div class="viewfinder" aria-hidden="true">
@@ -287,7 +271,7 @@
       </div>
     </section>
 
-    <section class="slide" data-chapter="05 · Взрыв" data-transition="flash" data-sound="explosion" aria-label="Глава 5" aria-hidden="true">
+    <section class="slide" data-chapter="05 · Взрыв" data-transition="flash" aria-label="Глава 5" aria-hidden="true">
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
@@ -554,10 +538,6 @@
   <div class="fx-layer fx-fade-layer" aria-hidden="true"></div>
   <div class="fx-layer fx-glitch-layer" aria-hidden="true"></div>
   <div class="fx-layer fx-flash-layer" aria-hidden="true"></div>
-
-  <audio id="bg-audio" src="audio/ambient.wav" loop preload="auto"></audio>
-  <audio id="explosion-sound" src="audio/explosion.wav" preload="auto"></audio>
-  <audio id="click-sound" src="audio/click.wav" preload="auto"></audio>
 
   <script src="script.js"></script>
 </body>

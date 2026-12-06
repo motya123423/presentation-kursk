@@ -11,11 +11,6 @@
   const progressEl = document.getElementById("progress");
   const chapterEl = document.getElementById("chapterLabel");
   const dotsEl = document.getElementById("dots");
-  const intro = document.getElementById("intro");
-  const startButton = document.getElementById("start-button");
-  const bgAudio = document.getElementById("bg-audio");
-  const explosionSound = document.getElementById("explosion-sound");
-  const clickSound = document.getElementById("click-sound");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const FX_CLASSES = ["fx-dive", "fx-flash", "fx-glitch", "fx-fade"];
@@ -26,8 +21,6 @@
   const pad = (value) => String(value).padStart(2, "0");
 
   let current = 0;
-  let started = false;
-  let startTimer = 0;
   let fxTimer = 0;
   let touchStartX = null;
   let touchStartY = null;
@@ -38,10 +31,6 @@
   }
 
   totalEl.textContent = pad(total);
-
-  if (bgAudio) bgAudio.volume = 0.3;
-  if (explosionSound) explosionSound.volume = 0.62;
-  if (clickSound) clickSound.volume = 0.2;
 
   slides.forEach((slide, index) => {
     const dot = document.createElement("button");
@@ -124,57 +113,12 @@
     });
   }
 
-  function playSound(audio) {
-    if (!audio || !started) return;
-
-    try {
-      audio.currentTime = 0;
-      const playback = audio.play();
-      if (playback && typeof playback.catch === "function") {
-        playback.catch(() => {});
-      }
-    } catch (error) {
-      return;
-    }
-  }
-
-  function startPresentation() {
-    if (started) return;
-    started = true;
-
-    if (intro) intro.classList.add("is-hidden");
-    if (bgAudio) {
-      const playback = bgAudio.play();
-      if (playback && typeof playback.catch === "function") {
-        playback.catch(() => {});
-      }
-    }
-
-    window.clearTimeout(startTimer);
-    startTimer = window.setTimeout(() => {
-      document.body.classList.remove("is-intro");
-      render();
-    }, reducedMotion.matches ? 0 : 900);
-  }
-
   function playTransition(slide) {
     window.clearTimeout(fxTimer);
     FX_CLASSES.forEach((className) => document.body.classList.remove(className));
     void document.body.offsetWidth;
 
     const type = slide.dataset.transition;
-    const effect = slide.dataset.sound;
-
-    if (effect === "explosion") {
-      playSound(explosionSound);
-      if (bgAudio && started) {
-        bgAudio.volume = 0.12;
-        window.setTimeout(() => {
-          if (started) bgAudio.volume = 0.3;
-        }, 1800);
-      }
-    }
-
     if (!type || type === "soft") return;
 
     const className = `fx-${type}`;
@@ -186,13 +130,10 @@
   }
 
   function goTo(nextIndex, options = {}) {
-    if (!started) return;
-
     const target = Math.max(0, Math.min(total - 1, nextIndex));
     if (target === current && !options.force) return;
 
     current = target;
-    playSound(clickSound);
     render();
     playTransition(slides[current]);
 
@@ -233,12 +174,8 @@
   prevBtn.addEventListener("click", () => goTo(current - 1));
   nextBtn.addEventListener("click", () => goTo(current + 1));
 
-  if (startButton) {
-    startButton.addEventListener("click", startPresentation);
-  }
-
   document.addEventListener("keydown", (event) => {
-    if (!started || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
 
     switch (event.key) {
       case "ArrowRight":
@@ -288,7 +225,6 @@
   }, { passive: true });
 
   window.addEventListener("hashchange", () => {
-    if (!started) return;
     const match = window.location.hash.match(/^#slide-(\d+)$/);
     if (!match) return;
     const index = Math.min(total, Math.max(1, Number(match[1]))) - 1;
