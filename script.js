@@ -1,0 +1,336 @@
+(() => {
+  "use strict";
+
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const total = slides.length;
+  const deck = document.getElementById("deck");
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  const currentEl = document.getElementById("current");
+  const totalEl = document.getElementById("total");
+  const progressEl = document.getElementById("progress");
+  const chapterEl = document.getElementById("chapterLabel");
+  const dotsEl = document.getElementById("dots");
+  const intro = document.getElementById("intro");
+  const startButton = document.getElementById("start-button");
+  const bgAudio = document.getElementById("bg-audio");
+  const explosionSound = document.getElementById("explosion-sound");
+  const clickSound = document.getElementById("click-sound");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const FX_CLASSES = ["fx-dive", "fx-flash", "fx-glitch", "fx-fade"];
+  const FX_DURATIONS = { dive: 2600, flash: 1500, glitch: 1400, fade: 3600 };
+  const TYPE_STEP = 0.045;
+  const TITLE_START = 0.42;
+
+  const pad = (value) => String(value).padStart(2, "0");
+
+  let current = 0;
+  let started = false;
+  let startTimer = 0;
+  let fxTimer = 0;
+  let touchStartX = null;
+  let touchStartY = null;
+
+  const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+  if (hashMatch) {
+    current = Math.min(total, Math.max(1, Number(hashMatch[1]))) - 1;
+  }
+
+  totalEl.textContent = pad(total);
+
+  if (bgAudio) bgAudio.volume = 0.3;
+  if (explosionSound) explosionSound.volume = 0.62;
+  if (clickSound) clickSound.volume = 0.2;
+
+  slides.forEach((slide, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "dot";
+    dot.setAttribute("aria-label", `Перейти к главе ${index + 1}`);
+    dot.addEventListener("click", () => goTo(index));
+    dotsEl.appendChild(dot);
+  });
+
+  const dots = Array.from(dotsEl.children);
+
+  function prepareTypewriter(element, startDelay) {
+    if (!element) return 0;
+
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null);
+    const textNodes = [];
+    let index = 0;
+
+    while (walker.nextNode()) {
+      textNodes.push(walker.currentNode);
+    }
+
+    textNodes.forEach((node) => {
+      const original = node.nodeValue;
+      if (!original) return;
+
+      const fragment = document.createDocumentFragment();
+      let word = null;
+
+      const flushWord = () => {
+        if (word) {
+          fragment.appendChild(word);
+          word = null;
+        }
+      };
+
+      Array.from(original).forEach((character) => {
+        if (/\s/.test(character)) {
+          flushWord();
+          fragment.appendChild(document.createTextNode(character === "\u00A0" ? "\u00A0" : " "));
+          index += 1;
+          return;
+        }
+
+        if (!word) {
+          word = document.createElement("span");
+          word.className = "typed-word";
+        }
+
+        const char = document.createElement("span");
+        char.className = "char";
+        char.textContent = character;
+        char.style.setProperty("--cd", `${(startDelay + index * TYPE_STEP).toFixed(3)}s`);
+        word.appendChild(char);
+        index += 1;
+      });
+
+      flushWord();
+      node.parentNode.replaceChild(fragment, node);
+    });
+
+    return index;
+  }
+
+  function prepareSlides() {
+    slides.forEach((slide) => {
+      const title = slide.querySelector(".slide__title");
+      const lead = slide.querySelector(".slide__lead");
+      const rest = slide.querySelector(".slide__text");
+      const meta = slide.querySelector(".slide__meta");
+
+      const titleTicks = prepareTypewriter(title, TITLE_START);
+      const leadStart = TITLE_START + titleTicks * TYPE_STEP + 0.28;
+      const leadTicks = prepareTypewriter(lead, leadStart);
+      const restDelay = leadStart + leadTicks * TYPE_STEP + 0.14;
+
+      if (rest) rest.style.setProperty("--d", `${restDelay.toFixed(2)}s`);
+      if (meta) meta.style.setProperty("--d", `${(restDelay + 0.32).toFixed(2)}s`);
+    });
+  }
+
+  function playSound(audio) {
+    if (!audio || !started) return;
+
+    try {
+      audio.currentTime = 0;
+      const playback = audio.play();
+      if (playback && typeof playback.catch === "function") {
+        playback.catch(() => {});
+      }
+    } catch (error) {
+      return;
+    }
+  }
+
+  function startPresentation() {
+    if (started) return;
+    started = true;
+
+    if (intro) intro.classList.add("is-hidden");
+    if (bgAudio) {
+      const playback = bgAudio.play();
+      if (playback && typeof playback.catch === "function") {
+        playback.catch(() => {});
+      }
+    }
+
+    window.clearTimeout(startTimer);
+    startTimer = window.setTimeout(() => {
+      document.body.classList.remove("is-intro");
+      render();
+    }, reducedMotion.matches ? 0 : 900);
+  }
+
+  function playTransition(slide) {
+    window.clearTimeout(fxTimer);
+    FX_CLASSES.forEach((className) => document.body.classList.remove(className));
+    void document.body.offsetWidth;
+
+    const type = slide.dataset.transition;
+    const effect = slide.dataset.sound;
+
+    if (effect === "explosion") {
+      playSound(explosionSound);
+      if (bgAudio && started) {
+        bgAudio.volume = 0.12;
+        window.setTimeout(() => {
+          if (started) bgAudio.volume = 0.3;
+        }, 1800);
+      }
+    }
+
+    if (!type || type === "soft") return;
+
+    const className = `fx-${type}`;
+    document.body.classList.add(className);
+
+    fxTimer = window.setTimeout(() => {
+      document.body.classList.remove(className);
+    }, FX_DURATIONS[type] || 2000);
+  }
+
+  function goTo(nextIndex, options = {}) {
+    if (!started) return;
+
+    const target = Math.max(0, Math.min(total - 1, nextIndex));
+    if (target === current && !options.force) return;
+
+    current = target;
+    playSound(clickSound);
+    render();
+    playTransition(slides[current]);
+
+    if (options.updateHash !== false) {
+      try {
+        window.history.replaceState(null, "", `#slide-${current + 1}`);
+      } catch (error) {
+        window.location.hash = `slide-${current + 1}`;
+      }
+    }
+  }
+
+  function render() {
+    slides.forEach((slide, index) => {
+      const isActive = index === current;
+      slide.classList.toggle("is-active", isActive);
+      slide.setAttribute("aria-hidden", isActive ? "false" : "true");
+    });
+
+    dots.forEach((dot, index) => {
+      const isActive = index === current;
+      dot.classList.toggle("is-active", isActive);
+      if (isActive) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+    });
+
+    currentEl.textContent = pad(current + 1);
+    progressEl.style.transform = `scaleX(${(current + 1) / total})`;
+    chapterEl.textContent = slides[current].dataset.chapter || "";
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    slides[current].scrollTop = 0;
+  }
+
+  prevBtn.addEventListener("click", () => goTo(current - 1));
+  nextBtn.addEventListener("click", () => goTo(current + 1));
+
+  if (startButton) {
+    startButton.addEventListener("click", startPresentation);
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (!started || event.ctrlKey || event.metaKey || event.altKey) return;
+
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+      case "PageDown":
+        event.preventDefault();
+        goTo(current + 1);
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+      case "PageUp":
+        event.preventDefault();
+        goTo(current - 1);
+        break;
+      case "Home":
+        event.preventDefault();
+        goTo(0);
+        break;
+      case "End":
+        event.preventDefault();
+        goTo(total - 1);
+        break;
+      default:
+        break;
+    }
+  });
+
+  deck.addEventListener("touchstart", (event) => {
+    const touch = event.changedTouches[0];
+    touchStartX = touch.clientX;
+    touchStartY = touch.clientY;
+  }, { passive: true });
+
+  deck.addEventListener("touchend", (event) => {
+    if (touchStartX === null || touchStartY === null) return;
+
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - touchStartX;
+    const deltaY = touch.clientY - touchStartY;
+
+    if (Math.abs(deltaX) > 60 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
+      goTo(current + (deltaX < 0 ? 1 : -1));
+    }
+
+    touchStartX = null;
+    touchStartY = null;
+  }, { passive: true });
+
+  window.addEventListener("hashchange", () => {
+    if (!started) return;
+    const match = window.location.hash.match(/^#slide-(\d+)$/);
+    if (!match) return;
+    const index = Math.min(total, Math.max(1, Number(match[1]))) - 1;
+    goTo(index, { updateHash: false });
+  });
+
+  function buildParticles() {
+    if (reducedMotion.matches) return;
+
+    const layer = document.getElementById("particles");
+    if (!layer) return;
+
+    const count = window.innerWidth < 720 ? 20 : 30;
+    const fragment = document.createDocumentFragment();
+
+    for (let index = 0; index < count; index += 1) {
+      const particle = document.createElement("span");
+      const size = (1.2 + Math.random() * 3).toFixed(1);
+      const duration = (18 + Math.random() * 30).toFixed(1);
+      const delay = (-Math.random() * 40).toFixed(1);
+      const driftX = (Math.random() * 120 - 60).toFixed(0);
+      const driftY = (Math.random() * 150 - 75).toFixed(0);
+      const opacity = (0.1 + Math.random() * 0.36).toFixed(2);
+      const blur = Math.random() > 0.7 ? "1.8px" : "0px";
+
+      particle.className = "particle";
+      particle.style.setProperty("--x", `${Math.random() * 100}%`);
+      particle.style.setProperty("--y", `${Math.random() * 100}%`);
+      particle.style.setProperty("--s", `${size}px`);
+      particle.style.setProperty("--dur", `${duration}s`);
+      particle.style.setProperty("--delay", `${delay}s`);
+      particle.style.setProperty("--dx", `${driftX}px`);
+      particle.style.setProperty("--dy", `${driftY}px`);
+      particle.style.setProperty("--o", opacity);
+      particle.style.setProperty("--blur", blur);
+      fragment.appendChild(particle);
+    }
+
+    layer.appendChild(fragment);
+  }
+
+  prepareSlides();
+  buildParticles();
+  render();
+})();

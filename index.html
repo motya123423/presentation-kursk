@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030608">
+  <title>Гибель АПЛ «Курск» — документальная хроника</title>
+  <meta name="description" content="Кинематографичная документальная веб-презентация о гибели атомной подводной лодки «Курск». Девять глав.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-intro">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="sub" viewBox="0 0 520 220">
+      <path fill="#0a1722" stroke="#9aafbb" stroke-width="1.3" stroke-linejoin="round" d="M34 126 C54 103 98 87 158 79 C246 67 356 68 434 84 C472 92 500 106 509 122 C515 133 510 145 497 153 C462 175 390 185 288 185 C194 185 108 177 64 161 C38 152 24 140 34 126 Z"/>
+      <path fill="#08121b" stroke="#9aafbb" stroke-width="1.3" stroke-linejoin="round" d="M230 83 C232 58 238 41 249 35 C257 30 293 30 301 35 C312 41 318 59 320 83 Z"/>
+      <path fill="#08121b" stroke="#9aafbb" stroke-width="1.2" stroke-linejoin="round" d="M50 121 L10 82 L20 122 L8 165 L52 140 Z"/>
+      <path fill="none" stroke="#9aafbb" stroke-width="1.1" stroke-opacity=".65" d="M68 106 C190 92 356 92 476 110"/>
+      <path fill="none" stroke="#c7d7df" stroke-width="1" stroke-opacity=".22" d="M92 99 C210 87 360 89 466 104"/>
+      <line x1="276" y1="35" x2="276" y2="10" stroke="#9aafbb" stroke-width="1.2"/>
+      <line x1="276" y1="16" x2="292" y2="16" stroke="#9aafbb" stroke-width="1.2"/>
+      <line x1="250" y1="70" x2="208" y2="63" stroke="#9aafbb" stroke-width="1.2"/>
+      <line x1="302" y1="70" x2="344" y2="63" stroke="#9aafbb" stroke-width="1.2"/>
+      <path fill="none" stroke="#9aafbb" stroke-width="1" stroke-opacity=".6" d="M438 88 C446 104 446 156 436 172"/>
+      <circle cx="20" cy="124" r="6" fill="none" stroke="#9aafbb" stroke-width="1.1"/>
+      <line x1="14" y1="118" x2="26" y2="130" stroke="#9aafbb" stroke-width=".9"/>
+      <line x1="14" y1="130" x2="26" y2="118" stroke="#9aafbb" stroke-width=".9"/>
+      <g fill="#c7d7df" fill-opacity=".55">
+        <circle cx="190" cy="132" r="1.5"/>
+        <circle cx="214" cy="132" r="1.5"/>
+        <circle cx="238" cy="132" r="1.5"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__depth"></div>
+    <div class="atmosphere__haze"></div>
+    <div class="particles" id="particles"></div>
+    <div class="grain"></div>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <div class="intro" id="intro">
+    <div class="intro__inner">
+      <div class="intro__meta">
+        <span class="rec-dot"></span>
+        <span>Документальная хроника · 2000</span>
+      </div>
+      <p class="intro__title">Гибель<br><span>АПЛ «Курск»</span></p>
+      <p class="intro__text">Девять глав о тишине, глубине и памяти.</p>
+      <button class="intro__button" id="start-button" type="button">
+        <span class="intro__button-mark" aria-hidden="true"></span>
+        Нажмите, чтобы начать
+      </button>
+      <p class="intro__note">Звук включится после нажатия</p>
+    </div>
+  </div>
+
+  <div class="viewfinder" aria-hidden="true">
+    <span class="vf-corner vf-corner--tl"></span>
+    <span class="vf-corner vf-corner--tr"></span>
+    <span class="vf-corner vf-corner--bl"></span>
+    <span class="vf-corner vf-corner--br"></span>
+  </div>
+
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progress"></span></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__text">
+        <span class="brand__title">АПЛ «Курск»</span>
+        <span class="brand__sub">К-141 · документальная хроника</span>
+      </span>
+    </div>
+    <div class="topbar__meta">
+      <span>Баренцево море · 2000</span>
+      <strong id="chapterLabel">01 · Пролог</strong>
+    </div>
+  </header>
+
+  <div class="frame-data frame-data--left" aria-hidden="true">
+    <span class="rec-dot"></span>
+    <span>REC</span>
+  </div>
+  <div class="frame-data frame-data--right" aria-hidden="true">
+    <span>53° 30′ N · 37° 40′ E</span>
+    <span>Глубина · 108 м</span>
+  </div>
+
+  <nav class="dots" id="dots" aria-label="Главы презентации"></nav>
+
+  <main class="deck" id="deck">
+    <section class="slide is-active" data-chapter="01 · Пролог" data-transition="soft" aria-label="Глава 1">
+      <div class="slide__visual" aria-hidden="true">
+        <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="#9fb3bf" stroke-opacity=".1">
+            <line x1="0" y1="180" x2="1440" y2="180"/>
+            <line x1="0" y1="330" x2="1440" y2="330"/>
+            <line x1="0" y1="480" x2="1440" y2="480"/>
+            <line x1="0" y1="630" x2="1440" y2="630"/>
+            <line x1="0" y1="780" x2="1440" y2="780"/>
+          </g>
+          <g fill="none" stroke="#a9bcc7" stroke-opacity=".4">
+            <circle cx="1020" cy="520" r="120"/>
+            <circle cx="1020" cy="520" r="230" stroke-opacity=".18"/>
+            <circle cx="1020" cy="520" r="340" stroke-opacity=".08"/>
+          </g>
+          <use href="#sub" x="760" y="400" width="560" height="237"/>
+          <g stroke="#a9bcc7" stroke-opacity=".3">
+            <line x1="1180" y1="760" x2="1340" y2="760"/>
+            <line x1="1340" y1="700" x2="1340" y2="820"/>
+            <line x1="1300" y1="780" x2="1380" y2="780"/>
+          </g>
+          <g fill="#c6d5dd" fill-opacity=".5">
+            <circle cx="204" cy="258" r="2"/>
+            <circle cx="332" cy="654" r="1.5"/>
+            <circle cx="702" cy="214" r="1.8"/>
+            <circle cx="142" cy="806" r="1.4"/>
+            <circle cx="1248" cy="216" r="1.6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="slide__inner">
+        <div class="slide__content">
+          <p class="slide__kicker reveal" style="--d:.18s">Глава 01 · Пролог</p>
+          <h1 class="slide__title" style="--d:.38s">Тишина<br><span class="t-steel">глубины</span></h1>
+          <p class="slide__lead">Тишина приходит на глубину раньше, чем её замечают.</p>
+          <p class="slide__text reveal">Остальной текст первой главы будет добавлен позже. Место для фактов, хронологии и свидетельств.</p>
+          <div class="slide__meta reveal">
+            <span class="meta-tag">Черновик</span>
+            <span class="meta-line" aria-hidden="true"></span>
+            <span class="meta-note">Текст будет добавлен позже</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--reverse" data-chapter="02 · К-141" data-transition="dive" aria-label="Глава 2" aria-hidden="true">
+      <div class="slide__visual" aria-hidden="true">
+        <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="v2-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+              <path d="M80 0H0V80" fill="none" stroke="#9fb3bf" stroke-opacity=".1"/>
+            </pattern>
+          </defs>
+          <rect width="1440" height="900" fill="url(#v2-grid)"/>
+          <g fill="none" stroke="#a9bcc7" stroke-opacity=".22">
+            <circle cx="420" cy="520" r="150"/>
+            <circle cx="420" cy="520" r="250" stroke-opacity=".12"/>
+          </g>
+          <use href="#sub" x="50" y="420" width="700" height="296"/>
+          <g stroke="#a9bcc7" stroke-opacity=".38" fill="none">
+            <path d="M760 470 L890 400 L1040 400"/>
+            <circle cx="760" cy="470" r="4"/>
+            <line x1="1040" y1="356" x2="1040" y2="440"/>
+            <line x1="880" y1="388" x2="880" y2="352"/>
+            <path d="M60 780 L760 780" stroke-dasharray="2 10" stroke-opacity=".28"/>
+            <line x1="250" y1="800" x2="250" y2="760"/>
+            <line x1="430" y1="800" x2="430" y2="760"/>
+            <line x1="610" y1="800" x2="610" y2="760"/>
+          </g>
+          <g fill="#c6d5dd" fill-opacity=".45">
+            <circle cx="1150" cy="620" r="1.8"/>
+            <circle cx="1210" cy="240" r="1.4"/>
+            <circle cx="1010" cy="716" r="1.6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="slide__inner">
+        <div class="slide__content">
+          <p class="slide__kicker reveal" style="--d:.18s">Глава 02 · К-141</p>
+          <h1 class="slide__title" style="--d:.38s">К-141<br><span class="t-steel">«Курск»</span></h1>
+          <p class="slide__lead">В истории этой лодки слишком много цифр и слишком мало ответов.</p>
+          <p class="slide__text reveal">Здесь появится рассказ о К-141, её экипаже и последнем выходе в море.</p>
+          <div class="slide__meta reveal">
+            <span class="meta-tag">Черновик</span>
+            <span class="meta-line" aria-hidden="true"></span>
+            <span class="meta-note">Текст будет добавлен позже</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="03 · Курс" data-transition="soft" aria-label="Глава 3" aria-hidden="true">
+      <div class="slide__visual" aria-hidden="true">
+        <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="#9fb3bf" stroke-opacity=".08">
+            <line x1="0" y1="120" x2="1440" y2="120"/>
+            <line x1="0" y1="240" x2="1440" y2="240"/>
+            <line x1="0" y1="360" x2="1440" y2="360"/>
+            <line x1="0" y1="480" x2="1440" y2="480"/>
+            <line x1="0" y1="600" x2="1440" y2="600"/>
+            <line x1="0" y1="720" x2="1440" y2="720"/>
+          </g>
+          <g stroke="#a9bcc7" stroke-opacity=".32">
+            <line x1="1240" y1="120" x2="1240" y2="780"/>
+            <line x1="1220" y1="150" x2="1240" y2="150"/>
+            <line x1="1220" y1="250" x2="1240" y2="250"/>
+            <line x1="1220" y1="350" x2="1240" y2="350"/>
+            <line x1="1220" y1="450" x2="1240" y2="450"/>
+            <line x1="1220" y1="550" x2="1240" y2="550"/>
+            <line x1="1220" y1="650" x2="1240" y2="650"/>
+            <line x1="1220" y1="750" x2="1240" y2="750"/>
+          </g>
+          <path d="M700 180 C812 312 918 448 1058 618" fill="none" stroke="#b8c9d2" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="2 12"/>
+          <g fill="none" stroke="#a9bcc7" stroke-opacity=".3">
+            <circle cx="1100" cy="654" r="70"/>
+            <circle cx="1100" cy="654" r="120" stroke-opacity=".14"/>
+          </g>
+          <use href="#sub" x="1000" y="590" width="360" height="152"/>
+          <g stroke="#a9bcc7" stroke-opacity=".32" fill="none">
+            <circle cx="1350" cy="280" r="34"/>
+            <path d="M1350 238 L1350 322 M1308 280 L1392 280"/>
+          </g>
+          <g fill="#c6d5dd" fill-opacity=".4">
+            <circle cx="520" cy="700" r="1.6"/>
+            <circle cx="850" cy="220" r="1.4"/>
+            <circle cx="1170" cy="420" r="1.8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="slide__inner">
+        <div class="slide__content">
+          <p class="slide__kicker reveal" style="--d:.18s">Глава 03 · Курс</p>
+          <h1 class="slide__title" style="--d:.38s">Курс<br><span class="t-steel">на север</span></h1>
+          <p class="slide__lead">Курс проложен, и берег остаётся позади.</p>
+          <p class="slide__text reveal">Место для описания перехода, задач и обстановки перед началом учений.</p>
+          <div class="slide__meta reveal">
+            <span class="meta-tag">Черновик</span>
+            <span class="meta-line" aria-hidden="true"></span>
+            <span class="meta-note">Текст будет добавлен позже</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--reverse" data-chapter="04 · Учения" data-transition="soft" aria-label="Глава 4" aria-hidden="true">
+      <div class="slide__visual" aria-hidden="true">
+        <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="v4-grid" width="90" height="90" patternUnits="userSpaceOnUse">
+              <path d="M90 0H0V90" fill="none" stroke="#9fb3bf" stroke-opacity=".08"/>
+            </pattern>
+          </defs>
+          <rect width="1440" height="900" fill="url(#v4-grid)"/>
+          <g fill="none" stroke="#a9bcc7" stroke-opacity=".36">
+            <circle cx="360" cy="480" r="100"/>
+            <circle cx="360" cy="480" r="170" stroke-opacity=".2"/>
+            <circle cx="360" cy="480" r="240" stroke-opacity=".1"/>
+            <path d="M360 210 L360 750 M90 480 L630 480" stroke-opacity=".14"/>
+          </g>
+          <circle cx="360" cy="480" r="7" fill="#d3e0e7" fill-opacity=".6"/>
+          <g fill="none" stroke="#b8c9d2" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="4 12">
+            <path d="M790 440 C660 446 560 464 464 476"/>
+            <path d="M790 550 C680 544 570 516 464 496"/>
+          </g>
+          <g fill="#c6d5dd" fill-opacity=".65">
+            <path d="M464 476 L486 470 L482 484 Z"/>
+            <path d="M464 496 L486 490 L482 504 Z"/>
+          </g>
+          <use href="#sub" x="80" y="660" width="420" height="178"/>
+          <g fill="#c6d5dd" fill-opacity=".45">
+            <circle cx="790" cy="440" r="2.4"/>
+            <circle cx="790" cy="550" r="2.4"/>
+            <circle cx="1140" cy="260" r="1.6"/>
+            <circle cx="1280" cy="640" r="1.8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="slide__inner">
+        <div class="slide__content">
+          <p class="slide__kicker reveal" style="--d:.18s">Глава 04 · Учения</p>
+          <h1 class="slide__title" style="--d:.38s">Учения<br><span class="t-steel">в&nbsp;Баренцевом море</span></h1>
+          <p class="slide__lead">В учебной атаке всё должно было идти по плану.</p>
+          <p class="slide__text reveal">Здесь появится описание манёвров, задач флота и последних часов перед трагедией.</p>
+          <div class="slide__meta reveal">
+            <span class="meta-tag">Черновик</span>
+            <span class="meta-line" aria-hidden="true"></span>
+            <span class="meta-note">Текст будет добавлен позже</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="05 · Взрыв" data-transition="flash" data-sound="explosion" aria-label="Глава 5" aria-hidden="true">
+      <div class="slide__visual" aria-hidden="true">
+        <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="v5-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#eef2f4" stop-opacity=".5"/>
+              <stop offset=".38" stop-color="#c9d4da" stop-opacity=".16"/>
+              <stop offset="1" stop-color="#c9d4da" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="1040" cy="470" r="340" fill="url(#v5-glow)"/>
+          <use href="#sub" x="760" y="380" width="560" height="237" opacity=".55"/>
+          <g fill="none" stroke="#d7e1e6">
+            <circle cx="1040" cy="470" r="70" stroke-opacity=".5"/>
+            <circle cx="1040" cy="470" r="150" stroke-opacity=".28"/>
+            <circle cx="1040" cy="470" r="240" stroke-opacity=".14"/>
+            <circle cx="1040" cy="470" r="340" stroke-opacity=".07"/>
+          </g>
+          <g stroke="#d7e1e6" stroke-opacity=".24">
+            <line x1="1040" y1="470" x2="826" y2="282"/>
+            <line x1="1040" y1="470" x2="1234" y2="274"/>
+            <line x1="1040" y1="470" x2="1350" y2="560"/>
+            <line x1="1040" y1="470" x2="846" y2="690"/>
+            <line x1="1040" y1="470" x2="1114" y2="770"/>
+            <line x1="1040" y1="470" x2="960" y2="250"/>
+          </g>
+          <circle cx="1040" cy="470" r="24" fill="#e8eef1" fill-opacity=".55"/>
+          <g fill="#d7e1e6" fill-opacity=".4">
+            <rect x="870" y="360" width="3" height="3" transform="rotate(24 870 360)"/>
+            <rect x="1200" y="520" width="4" height="2" transform="rotate(-18 1200 520)"/>
+            <rect x="930" y="620" width="2" height="4"/>
+            <rect x="1270" y="360" width="3" height="3" transform="rotate(40 1270 360)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="slide__inner">
+        <div class="slide__content">
+          <p class="slide__kicker reveal" style="--d:.18s">Глава 05 · Взрыв</p>
+          <h1 class="slide__title" style="--d:.38s">Взрыв<br><span class="t-blood">внутри корпуса</span></h1>
+          <p class="slide__lead">Одна секунда изменила всё.</p>
+          <p class="slide__text reveal">Место для хронологии, технических деталей и свидетельств о роковом моменте.</p>
+          <div class="slide__meta reveal">
+            <span class="meta-tag">Черновик</span>
+            <span class="meta-line" aria-hidden="true"></span>
+            <span class="meta-note">Текст будет добавлен позже</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--reverse" data-chapter="06 · Тишина" data-transition="soft" aria-label="Глава 6" aria-hidden="true">
+      <div class="slide__visual" aria-hidden="true">
+        <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#a9bcc7" stroke-opacity=".32">
+            <path d="M0 210 Q160 190 320 210 T640 210 T960 210 T1280 210 T1440 204" stroke-opacity=".4"/>
+            <path d="M0 238 Q180 222 360 240 T720 238 T1080 240 T1440 234" stroke-opacity=".14"/>
+          </g>
+          <g fill="#08131d" stroke="#9aafbb" stroke-width="1.1">
+            <path d="M130 208 L156 176 L256 176 L286 208 Z"/>
+            <rect x="184" y="154" width="42" height="20" rx="2"/>
+            <line x1="205" y1="154" x2="205" y2="130"/>
+            <path d="M500 212 L524 184 L616 184 L642 212 Z"/>
+            <rect x="546" y="164" width="34" height="18" rx="2"/>
+            <line x1="563" y1="164" x2="563" y2="142"/>
+          </g>
+          <path d="M286 204 L390 590 L168 590 Z" fill="#c6d5dd" fill-opacity=".04"/>
+          <path d="M642 208 L520 520 L700 520 Z" fill="#c6d5dd" fill-opacity=".03"/>
+          <g stroke="#c9d6de" stroke-opacity=".35" stroke-dasharray="5 12">
+            <line x1="360" y1="240" x2="360" y2="360"/>
+            <line x1="360" y1="390" x2="360" y2="520"/>
+            <line x1="360" y1="550" x2="360" y2="640"/>
+          </g>
+          <g fill="none" stroke="#a9bcc7" stroke-opacity=".16">
+            <circle cx="360" cy="690" r="90"/>
+            <circle cx="360" cy="690" r="160" stroke-opacity=".08"/>
+          </g>
+          <use href="#sub" x="170" y="610" width="460" height="195" opacity=".7"/>
+          <g fill="#c6d5dd" fill-opacity=".35">
+            <circle cx="810" cy="300" r="1.5"/>
+            <circle cx="1080" cy="700" r="1.8"/>
+            <circle cx="1240" cy="420" r="1.3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="slide__inner">
+        <div class="slide__content">
+          <p class="slide__kicker reveal" style="--d:.18s">Глава 06 · Тишина</p>
+          <h1 class="slide__title" style="--d:.38s">Тишина<br><span class="t-blood">на связи</span></h1>
+          <p class="slide__lead">Связь оборвалась, и море перестало отвечать.</p>
+          <p class="slide__text reveal">Здесь появится описание первых часов молчания лодки и начала поисковой операции.</p>
+          <div class="slide__meta reveal">
+            <span class="meta-tag">Черновик</span>
+            <span class="meta-line" aria-hidden="true"></span>
+            <span class="meta-note">Текст будет добавлен позже</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="07 · Спасение" data-transition="soft" aria-label="Глава 7" aria-hidden="true">
+      <div class="slide__visual" aria-hidden="true">
+        <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#a9bcc7" stroke-opacity=".34">
+            <path d="M0 172 Q160 156 320 172 T640 172 T960 172 T1280 172 T1440 166"/>
+            <path d="M0 196 Q180 184 360 198 T720 196 T1080 198 T1440 192" stroke-opacity=".12"/>
+            <line x1="0" y1="330" x2="1440" y2="330" stroke-opacity=".07"/>
+            <line x1="0" y1="470" x2="1440" y2="470" stroke-opacity=".07"/>
+            <line x1="0" y1="610" x2="1440" y2="610" stroke-opacity=".07"/>
+            <line x1="0" y1="750" x2="1440" y2="750" stroke-opacity=".07"/>
+          </g>
+          <g fill="#08131d" stroke="#9aafbb" stroke-width="1.2">
+            <path d="M912 170 L938 138 L1038 138 L1066 170 Z"/>
+            <rect x="966" y="116" width="42" height="20" rx="2"/>
+            <line x1="987" y1="116" x2="987" y2="92"/>
+          </g>
+          <line x1="1064" y1="200" x2="1094" y2="430" stroke="#a9bcc7" stroke-opacity=".4"/>
+          <g>
+            <rect x="1040" y="430" width="110" height="150" rx="20" fill="#08131d" stroke="#9aafbb" stroke-width="1.2"/>
+            <rect x="1054" y="446" width="82" height="118" rx="14" fill="none" stroke="#9aafbb" stroke-opacity=".4"/>
+            <circle cx="1095" cy="492" r="18" fill="none" stroke="#c7d7df" stroke-opacity=".5" stroke-width="1.2"/>
+            <circle cx="1095" cy="492" r="9" fill="#c7d7df" fill-opacity=".1"/>
+            <line x1="1072" y1="552" x2="1118" y2="552" stroke="#9aafbb" stroke-opacity=".5"/>
+            <rect x="1082" y="414" width="26" height="18" rx="4" fill="#08131d" stroke="#9aafbb" stroke-width="1.1"/>
+          </g>
+          <path d="M1095 580 L960 780 L1230 780 Z" fill="#c6d5dd" fill-opacity=".045"/>
+          <use href="#sub" x="720" y="670" width="480" height="203" opacity=".55"/>
+          <g fill="none" stroke="#a9bcc7" stroke-opacity=".18">
+            <circle cx="960" cy="770" r="84"/>
+          </g>
+          <line x1="0" y1="792" x2="1440" y2="792" stroke="#c9d6de" stroke-opacity=".16" stroke-dasharray="5 14"/>
+          <g fill="#c6d5dd" fill-opacity=".35">
+            <circle cx="300" cy="380" r="1.5"/>
+            <circle cx="1290" cy="330" r="1.8"/>
+            <circle cx="1340" cy="660" r="1.4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="slide__inner">
+        <div class="slide__content">
+          <p class="slide__kicker reveal" style="--d:.18s">Глава 07 · Спасение</p>
+          <h1 class="slide__title" style="--d:.38s">Спасение<br><span class="t-steel">против времени</span></h1>
+          <p class="slide__lead">За каждым часом ожидания стояли человеческие жизни.</p>
+          <p class="slide__text reveal">Место для рассказа о спасательных работах, погоде и принятых решениях.</p>
+          <div class="slide__meta reveal">
+            <span class="meta-tag">Черновик</span>
+            <span class="meta-line" aria-hidden="true"></span>
+            <span class="meta-note">Текст будет добавлен позже</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--reverse" data-chapter="08 · 118" data-transition="glitch" aria-label="Глава 8" aria-hidden="true">
+      <div class="slide__visual" aria-hidden="true">
+        <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="v8-dots" width="30" height="30" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="4" r="1.3" fill="#a9bcc7" fill-opacity=".34"/>
+            </pattern>
+          </defs>
+          <rect x="30" y="150" width="660" height="620" fill="url(#v8-dots)" opacity=".55"/>
+          <circle cx="340" cy="450" r="280" fill="none" stroke="#a9bcc7" stroke-opacity=".1"/>
+          <text x="340" y="580" text-anchor="middle" font-family="Roboto Condensed, Arial Narrow, sans-serif" font-size="300" font-weight="700" letter-spacing="-10" fill="#c6d4db" fill-opacity=".05" stroke="#b9c9d2" stroke-opacity=".38" stroke-width="1.2">118</text>
+          <g stroke="#c6d5dd" stroke-opacity=".16">
+            <line x1="20" y1="300" x2="720" y2="300"/>
+            <line x1="20" y1="470" x2="720" y2="470"/>
+            <line x1="20" y1="640" x2="720" y2="640"/>
+            <line x1="40" y1="812" x2="690" y2="812" stroke-opacity=".08"/>
+          </g>
+          <g fill="#c6d5dd" fill-opacity=".45">
+            <circle cx="860" cy="250" r="1.6"/>
+            <circle cx="1120" cy="720" r="1.8"/>
+            <circle cx="1240" cy="410" r="1.4"/>
+            <circle cx="960" cy="640" r="1.3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="slide__inner">
+        <div class="slide__content">
+          <p class="slide__kicker reveal" style="--d:.18s">Глава 08 · 118</p>
+          <h1 class="slide__title" style="--d:.38s">118<br><span class="t-blood">имён</span></h1>
+          <p class="slide__lead">За числом стоят имена, лица и судьбы.</p>
+          <p class="slide__text reveal">Здесь появятся имена, судьбы и слова о тех, кто остался на глубине.</p>
+          <div class="slide__meta reveal">
+            <span class="meta-tag">Черновик</span>
+            <span class="meta-line" aria-hidden="true"></span>
+            <span class="meta-note">Текст будет добавлен позже</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="09 · Память" data-transition="fade" aria-label="Глава 9" aria-hidden="true">
+      <div class="slide__visual" aria-hidden="true">
+        <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="v9-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#e6ebed" stop-opacity=".32"/>
+              <stop offset=".5" stop-color="#b9c8d1" stop-opacity=".1"/>
+              <stop offset="1" stop-color="#b9c8d1" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="v9-beam" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#d9e2e6" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#d9e2e6" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <circle cx="1040" cy="500" r="330" fill="url(#v9-glow)"/>
+          <path d="M1040 500 L890 0 L1190 0 Z" fill="url(#v9-beam)"/>
+          <use href="#sub" x="800" y="690" width="460" height="195" opacity=".22"/>
+          <g stroke="#a9bcc7" stroke-opacity=".12">
+            <line x1="820" y1="720" x2="960" y2="720"/>
+            <line x1="800" y1="752" x2="940" y2="752"/>
+            <line x1="840" y1="784" x2="990" y2="784"/>
+            <line x1="1130" y1="720" x2="1270" y2="720"/>
+            <line x1="1150" y1="752" x2="1290" y2="752"/>
+            <line x1="1100" y1="784" x2="1250" y2="784"/>
+          </g>
+          <ellipse cx="1040" cy="780" rx="150" ry="24" fill="#08131d" stroke="#9aafbb" stroke-opacity=".25"/>
+          <rect x="1022" y="696" width="36" height="82" rx="5" fill="#08131d" stroke="#9aafbb" stroke-opacity=".4"/>
+          <ellipse cx="1040" cy="696" rx="18" ry="6" fill="#0a1a24" stroke="#9aafbb" stroke-opacity=".3"/>
+          <g>
+            <path d="M1040 628 C1018 664 1020 692 1040 702 C1060 692 1062 664 1040 628 Z" fill="#d7dbdc" fill-opacity=".55"/>
+            <path d="M1040 652 C1032 666 1033 682 1040 690 C1047 682 1048 666 1040 652 Z" fill="#f0f2f2" fill-opacity=".65"/>
+          </g>
+          <g fill="#cfd9de" fill-opacity=".35">
+            <circle cx="900" cy="280" r="1.6"/>
+            <circle cx="1180" cy="220" r="1.3"/>
+            <circle cx="1280" cy="440" r="1.5"/>
+            <circle cx="880" cy="500" r="1.2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="slide__inner">
+        <div class="slide__content">
+          <p class="slide__kicker reveal" style="--d:.18s">Глава 09 · Память</p>
+          <h1 class="slide__title" style="--d:.38s">Память<br><span class="t-steel">на глубине</span></h1>
+          <p class="slide__lead">Память остаётся тем, что не уходит на глубину.</p>
+          <p class="slide__text reveal">Место для слов памяти, последствий трагедии и обращения к зрителю.</p>
+          <div class="slide__meta reveal">
+            <span class="meta-tag">Черновик</span>
+            <span class="meta-line" aria-hidden="true"></span>
+            <span class="meta-note">Текст будет добавлен позже</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="hud">
+    <button class="nav-btn" id="prev" type="button" aria-label="Предыдущая глава">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="counter" aria-live="polite">
+      <span class="counter__current" id="current">01</span>
+      <span class="counter__slash">/</span>
+      <span class="counter__total" id="total">09</span>
+    </div>
+    <button class="nav-btn" id="next" type="button" aria-label="Следующая глава">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <span class="nav-hint" aria-hidden="true">← → · навигация</span>
+
+  <div class="fx-layer fx-fade-layer" aria-hidden="true"></div>
+  <div class="fx-layer fx-glitch-layer" aria-hidden="true"></div>
+  <div class="fx-layer fx-flash-layer" aria-hidden="true"></div>
+
+  <audio id="bg-audio" src="audio/ambient.wav" loop preload="auto"></audio>
+  <audio id="explosion-sound" src="audio/explosion.wav" preload="auto"></audio>
+  <audio id="click-sound" src="audio/click.wav" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
