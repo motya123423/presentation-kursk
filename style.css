@@ -624,7 +624,7 @@ body.theme-explosion .atmosphere__theme {
 }
 
 .slide.is-active .char {
-  animation: charIn .5s cubic-bezier(.16, .7, .2, 1) var(--cd, 0s) both;
+  animation: charIn .4s cubic-bezier(.16, .7, .2, 1) var(--cd, 0s) both;
 }
 
 .slide__text {
