@@ -13,8 +13,8 @@
   const dotsEl = document.getElementById("dots");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const FX_CLASSES = ["fx-dive", "fx-flash", "fx-glitch", "fx-fade"];
-  const FX_DURATIONS = { dive: 2600, flash: 1500, glitch: 1400, fade: 3600 };
+  const FX_CLASSES = ["fx-dive", "fx-glitch", "fx-fade"];
+  const FX_DURATIONS = { dive: 2600, glitch: 1400, fade: 3600 };
   const THEME_CLASSES = ["theme-history", "theme-memorial", "theme-explosion"];
   const TYPE_STEP = 0.017;
   const CHAR_DURATION = 0.4;

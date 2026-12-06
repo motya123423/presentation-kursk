@@ -489,6 +489,37 @@ body.theme-explosion .atmosphere__theme {
   height: 100%;
 }
 
+.slide__photo {
+  position: absolute;
+  inset: -5%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.slide__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: .3;
+  filter: blur(3px);
+  animation: photoSway 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.slide__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(85% 75% at 50% 45%, transparent 28%, rgba(2, 5, 8, .45) 100%),
+    linear-gradient(180deg, rgba(2, 4, 6, .5), transparent 22%, transparent 72%, rgba(2, 4, 6, .55));
+}
+
 .tragedy-beam {
   position: absolute;
   inset: 0;
@@ -848,25 +879,12 @@ body.theme-explosion .atmosphere__theme {
     repeating-linear-gradient(0deg, rgba(220, 230, 235, .05) 0 1px, transparent 1px 4px);
 }
 
-.fx-flash-layer {
-  z-index: 84;
-  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #ffffff 42%, #eef2f4 100%);
-}
-
 body.fx-dive .slide.is-active .slide__inner {
   animation: diveIn 2.2s cubic-bezier(.16, .7, .2, 1) both;
 }
 
-body.fx-dive .slide.is-active .slide__visual svg {
-  animation: diveVisual 2.6s cubic-bezier(.16, .7, .2, 1) both;
-}
-
-body.fx-flash .fx-flash-layer {
-  animation: flashBurst .95s ease-out both;
-}
-
-body.fx-flash .deck {
-  animation: flashPunch .95s ease-out both;
+body.fx-dive .slide.is-active .slide__photo {
+  animation: divePhoto 2.4s cubic-bezier(.16, .7, .2, 1) both;
 }
 
 body.fx-glitch .deck {
@@ -1002,49 +1020,26 @@ body.fx-fade .slide.is-active .slide__inner {
   }
 }
 
-@keyframes diveVisual {
+@keyframes divePhoto {
   0% {
-    opacity: .1;
-    transform: scale(1.08) translateY(-26px);
+    opacity: 0;
+    filter: blur(10px);
   }
   100% {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    filter: blur(0);
   }
 }
 
-@keyframes flashBurst {
+@keyframes photoSway {
   0% {
-    opacity: 0;
+    transform: scale(1.06) translate3d(-1.5%, 1%, 0);
   }
-  5% {
-    opacity: 1;
-  }
-  14% {
-    opacity: 1;
-  }
-  26% {
-    opacity: .28;
-  }
-  34% {
-    opacity: 0;
+  50% {
+    transform: scale(1.09) translate3d(1%, -1%, 0);
   }
   100% {
-    opacity: 0;
-  }
-}
-
-@keyframes flashPunch {
-  0% {
-    filter: brightness(1.95);
-    transform: scale(1.012);
-  }
-  22% {
-    filter: brightness(1.2);
-  }
-  100% {
-    filter: brightness(1);
-    transform: scale(1);
+    transform: scale(1.06) translate3d(1.5%, 1.5%, 0);
   }
 }
 
