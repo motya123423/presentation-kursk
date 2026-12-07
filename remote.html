@@ -601,6 +601,33 @@
       text-wrap: pretty;
     }
 
+    .fulltext__item {
+      padding: 22px 0 26px;
+      border-bottom: 1px solid rgba(198, 184, 158, .12);
+      opacity: .5;
+      transition: opacity .35s ease;
+    }
+
+    .fulltext__item:first-child {
+      padding-top: 4px;
+    }
+
+    .fulltext__item:last-child {
+      border-bottom: 0;
+    }
+
+    .fulltext__item.is-current {
+      opacity: 1;
+    }
+
+    .fulltext__item.is-current .fulltext__chapter {
+      color: rgba(255, 224, 170, .95);
+    }
+
+    .fulltext__item.is-current .fulltext__title {
+      color: #ffe9c4;
+    }
+
     .controls {
       position: relative;
       z-index: 60;
@@ -716,11 +743,7 @@
     <button class="fulltext-toggle" id="fulltext-toggle" type="button" aria-controls="fulltext" aria-expanded="false">Полный текст</button>
 
     <div class="fulltext" id="fulltext" aria-hidden="true">
-      <div class="fulltext__inner">
-        <div class="fulltext__chapter" id="fulltext-chapter"></div>
-        <h2 class="fulltext__title" id="fulltext-title"></h2>
-        <p class="fulltext__text" id="fulltext-text"></p>
-      </div>
+      <div class="fulltext__inner" id="fulltext-body"></div>
     </div>
   </main>
 
@@ -796,9 +819,7 @@
       const buttons = Array.from(document.querySelectorAll("[data-command]"));
       const fulltext = document.getElementById("fulltext");
       const fulltextToggle = document.getElementById("fulltext-toggle");
-      const fulltextChapter = document.getElementById("fulltext-chapter");
-      const fulltextTitle = document.getElementById("fulltext-title");
-      const fulltextText = document.getElementById("fulltext-text");
+      const fulltextBody = document.getElementById("fulltext-body");
 
       let currentSlide = 0;
       let commandsRef = null;
@@ -806,6 +827,28 @@
       let statusTimer = 0;
 
       const pad = (value) => String(value).padStart(2, "0");
+
+      const fulltextItems = reportSlides.map((slide, index) => {
+        const item = document.createElement("section");
+        item.className = "fulltext__item";
+
+        const chapter = document.createElement("div");
+        chapter.className = "fulltext__chapter";
+        chapter.textContent = `Слайд ${pad(index + 1)}`;
+
+        const title = document.createElement("h2");
+        title.className = "fulltext__title";
+        title.textContent = slide.title;
+
+        const text = document.createElement("p");
+        text.className = "fulltext__text";
+        text.textContent = slide.text;
+
+        item.append(chapter, title, text);
+        return item;
+      });
+
+      fulltextBody.append(...fulltextItems);
 
       function renderSlide() {
         const slide = reportSlides[currentSlide];
@@ -815,11 +858,15 @@
         reportText.textContent = slide.text;
         counter.textContent = `${pad(currentSlide + 1)} / ${pad(reportSlides.length)}`;
         progressBar.style.width = `${((currentSlide + 1) / reportSlides.length) * 100}%`;
-        fulltextChapter.textContent = `Слайд ${pad(currentSlide + 1)} · полный текст`;
-        fulltextTitle.textContent = slide.title;
-        fulltextText.textContent = slide.text;
         report.scrollTop = 0;
-        fulltext.scrollTop = 0;
+        fulltextItems.forEach((item, index) => {
+          item.classList.toggle("is-current", index === currentSlide);
+        });
+
+        if (fulltext.classList.contains("is-open")) {
+          const active = fulltextItems[currentSlide];
+          if (active) active.scrollIntoView({ block: "start" });
+        }
       }
 
       function setStatus(text, state) {
@@ -911,7 +958,10 @@
         fulltext.setAttribute("aria-hidden", open ? "false" : "true");
         fulltextToggle.setAttribute("aria-expanded", open ? "true" : "false");
         fulltextToggle.textContent = open ? "Скрыть текст" : "Полный текст";
-        if (open) fulltext.scrollTop = 0;
+        if (open) {
+          const active = fulltextItems[currentSlide];
+          if (active) active.scrollIntoView({ block: "start" });
+        }
         if (navigator.vibrate) navigator.vibrate(8);
       });
 
