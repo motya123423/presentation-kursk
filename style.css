@@ -700,8 +700,8 @@ body.theme-explosion .atmosphere__theme {
   top: 50%;
   right: clamp(30px, 6vw, 90px);
   z-index: 1;
-  width: min(560px, 40vw);
-  padding: 22px;
+  width: min(500px, 34vw);
+  padding: 18px;
   border: 1px solid rgba(198, 184, 158, .34);
   border-radius: 3px;
   background: rgba(52, 43, 29, .72);
@@ -727,10 +727,10 @@ body.theme-explosion .atmosphere__theme {
   gap: 12px;
   margin-bottom: 10px;
   font-family: var(--font-display);
-  font-size: .56rem;
+  font-size: .6rem;
   letter-spacing: .18em;
   text-transform: uppercase;
-  color: rgba(188, 173, 148, .7);
+  color: rgba(216, 205, 184, .9);
 }
 
 .geo-map {
@@ -756,10 +756,10 @@ body.theme-explosion .atmosphere__theme {
   gap: 12px;
   margin-bottom: 8px;
   font-family: var(--font-display);
-  font-size: .56rem;
+  font-size: .6rem;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: rgba(188, 173, 148, .7);
+  color: rgba(216, 205, 184, .9);
 }
 
 .geo-depth__head strong {
@@ -790,10 +790,10 @@ body.theme-explosion .atmosphere__theme {
   justify-content: space-between;
   margin-top: 8px;
   font-family: var(--font-display);
-  font-size: .48rem;
+  font-size: .54rem;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: rgba(164, 150, 128, .5);
+  color: rgba(200, 188, 166, .78);
 }
 
 @keyframes geoIn {
@@ -882,7 +882,7 @@ body.theme-explosion .atmosphere__theme {
   font-weight: 700;
   letter-spacing: .38em;
   text-transform: uppercase;
-  color: #c3b7a0;
+  color: #d8ccb4;
   text-shadow: 0 2px 18px rgba(0, 0, 0, .8);
 }
 
@@ -1103,13 +1103,13 @@ body.theme-explosion .atmosphere__theme {
 
 .counter__slash {
   font-size: .76rem;
-  color: rgba(198, 184, 158, .3);
+  color: rgba(198, 184, 158, .5);
 }
 
 .counter__total {
   font-size: .7rem;
   letter-spacing: .1em;
-  color: rgba(164, 150, 128, .62);
+  color: rgba(214, 205, 190, .85);
 }
 
 .nav-hint {
@@ -1122,7 +1122,7 @@ body.theme-explosion .atmosphere__theme {
   font-size: .52rem;
   letter-spacing: .3em;
   text-transform: uppercase;
-  color: rgba(196, 183, 160, .68);
+  color: rgba(224, 216, 202, .82);
   pointer-events: none;
 }
 
@@ -1634,11 +1634,11 @@ body.fx-fade .slide.is-active .slide__inner {
   font-size: .54rem;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: rgba(188, 173, 148, .7);
+  color: rgba(216, 205, 184, .9);
 }
 
 .photo-frame__cap span:last-child {
-  color: rgba(158, 145, 124, .45);
+  color: rgba(196, 184, 162, .72);
 }
 
 .slide.is-active .photo-frame {
@@ -1671,12 +1671,12 @@ body.fx-fade .slide.is-active .slide__inner {
   font-size: .56rem;
   letter-spacing: .18em;
   text-transform: uppercase;
-  color: rgba(214, 201, 178, .7);
+  color: rgba(232, 222, 202, .92);
   pointer-events: none;
 }
 
 .slide__photo-cap span:last-child {
-  color: rgba(158, 145, 124, .45);
+  color: rgba(196, 184, 162, .72);
 }
 
 .shockwave {
@@ -1806,14 +1806,14 @@ body.fx-fade .slide.is-active .slide__inner {
   font-family: var(--font-display);
   font-size: .72rem;
   letter-spacing: .14em;
-  color: rgba(214, 201, 178, .85);
+  color: rgba(228, 216, 194, .95);
 }
 
 .timeline__desc {
   font-family: var(--font-body);
   font-size: .95rem;
   font-weight: 300;
-  color: #a79d89;
+  color: #c8bb9f;
 }
 
 @keyframes pushIn {
