@@ -69,9 +69,9 @@ button {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(92% 72% at 50% 108%, rgba(72, 55, 33, .5), transparent 68%),
-    radial-gradient(58% 46% at 82% 4%, rgba(64, 52, 34, .16), transparent 72%),
-    linear-gradient(180deg, #080705 0%, #0c0a06 30%, #14110b 62%, #211a11 100%);
+    radial-gradient(92% 72% at 50% 108%, rgba(72, 55, 33, .26), transparent 68%),
+    radial-gradient(58% 46% at 82% 4%, rgba(64, 52, 34, .1), transparent 72%),
+    linear-gradient(180deg, #050403 0%, #070504 30%, #0a0704 62%, #100b06 100%);
 }
 
 .atmosphere__depth::after {
@@ -79,8 +79,8 @@ button {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, .58), transparent 20%, transparent 80%, rgba(0, 0, 0, .58)),
-    linear-gradient(180deg, rgba(0, 0, 0, .55), transparent 24%, transparent 76%, rgba(0, 0, 0, .65));
+    linear-gradient(90deg, rgba(0, 0, 0, .72), transparent 20%, transparent 80%, rgba(0, 0, 0, .72)),
+    linear-gradient(180deg, rgba(0, 0, 0, .68), transparent 24%, transparent 76%, rgba(0, 0, 0, .78));
 }
 
 .atmosphere__haze {
@@ -91,9 +91,9 @@ button {
   width: 124vw;
   height: 82vh;
   border-radius: 50%;
-  background: radial-gradient(50% 50% at 50% 50%, rgba(96, 74, 44, .28), transparent 70%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(96, 74, 44, .16), transparent 70%);
   filter: blur(96px);
-  opacity: .7;
+  opacity: .4;
   animation: hazeDrift 64s ease-in-out infinite alternate;
   will-change: transform;
 }
@@ -104,7 +104,7 @@ button {
   z-index: 1;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(80% 65% at 50% 105%, rgba(140, 96, 48, .3), transparent 72%);
+  background: radial-gradient(80% 65% at 50% 105%, rgba(140, 96, 48, .18), transparent 72%);
   transition: opacity 1.4s ease;
   will-change: opacity;
 }
@@ -612,7 +612,7 @@ body.theme-explosion .atmosphere__theme {
   min-height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: .3;
+  opacity: .22;
   filter: blur(3px);
   transform-origin: center;
   animation: photoSway 30s ease-in-out infinite alternate;
@@ -640,7 +640,7 @@ body.theme-explosion .atmosphere__theme {
   background-size: cover;
   background-position: center;
   filter: blur(26px) brightness(.55);
-  opacity: .35;
+  opacity: .26;
   transform: scale(1.12);
   animation: photoFillSway 34s ease-in-out infinite alternate;
   will-change: transform;
@@ -860,12 +860,12 @@ body.theme-explosion .atmosphere__theme {
   inset: -16% -20%;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(58% 62% at 40% 50%, rgba(12, 10, 6, .92), rgba(12, 10, 6, .55) 52%, transparent 78%);
+  background: radial-gradient(58% 62% at 40% 50%, rgba(4, 3, 2, .96), rgba(4, 3, 2, .62) 52%, transparent 78%);
   filter: blur(24px);
 }
 
 .slide--reverse .slide__content::before {
-  background: radial-gradient(58% 62% at 60% 50%, rgba(12, 10, 6, .92), rgba(12, 10, 6, .55) 52%, transparent 78%);
+  background: radial-gradient(58% 62% at 60% 50%, rgba(4, 3, 2, .96), rgba(4, 3, 2, .62) 52%, transparent 78%);
 }
 
 .slide__kicker {
