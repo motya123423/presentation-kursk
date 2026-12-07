@@ -1567,7 +1567,8 @@ body.fx-fade .slide.is-active .slide__inner {
 }
 
 .slide__photo--hero img {
-  opacity: .6;
+  object-fit: cover;
+  opacity: .66;
   filter: grayscale(.1) contrast(1.06) brightness(.82);
 }
 
