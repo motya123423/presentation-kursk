@@ -222,12 +222,28 @@ body.theme-explosion .atmosphere__theme {
   width: var(--s);
   height: var(--s);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(242, 249, 252, var(--o)) 0%, rgba(224, 239, 246, calc(var(--o) * .35)) 42%, transparent 72%);
-  box-shadow: 0 0 calc(var(--s) * 2) rgba(210, 232, 240, .22);
+  background: radial-gradient(circle, rgba(206, 200, 188, var(--o)) 0%, rgba(206, 200, 188, calc(var(--o) * .45)) 48%, transparent 72%);
   filter: blur(var(--blur, 0));
   opacity: 0;
   animation: particleFloat var(--dur) ease-in-out var(--delay) infinite alternate;
   will-change: transform, opacity;
+}
+
+.dust-speck--soft {
+  mix-blend-mode: screen;
+}
+
+.dust-scratch {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 1px;
+  height: var(--h, 24vh);
+  background: linear-gradient(180deg, transparent, rgba(214, 209, 198, var(--so, .08)) 12%, rgba(214, 209, 198, var(--so, .08)) 88%, transparent);
+  filter: blur(.3px);
+  opacity: 0;
+  animation: scratchFlicker var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+  will-change: opacity, transform;
 }
 
 .film-grain {
@@ -1237,6 +1253,27 @@ body.fx-fade .slide.is-active .slide__inner {
   100% {
     transform: translate3d(var(--dx), var(--dy), 0) scale(1.3);
     opacity: calc(var(--o) * .6);
+  }
+}
+
+@keyframes scratchFlicker {
+  0%,
+  86%,
+  100% {
+    opacity: 0;
+    transform: translateX(0) scaleY(1);
+  }
+  88%,
+  92% {
+    opacity: 1;
+    transform: translateX(.4px) scaleY(1.02);
+  }
+  94% {
+    opacity: .25;
+    transform: translateX(-.4px) scaleY(.98);
+  }
+  96% {
+    opacity: 0;
   }
 }
 
