@@ -420,7 +420,7 @@
       const delay = (-Math.random() * 60).toFixed(1);
       const driftX = (Math.random() * 140 - 70).toFixed(0);
       const driftY = (Math.random() * 160 - 60).toFixed(0);
-      const opacity = (soft ? 0.28 + Math.random() * 0.22 : 0.45 + Math.random() * 0.3).toFixed(2);
+      const opacity = (soft ? 0.38 + Math.random() * 0.24 : 0.55 + Math.random() * 0.3).toFixed(2);
       const blur = soft ? `${(0.8 + Math.random() * 1.4).toFixed(1)}px` : Math.random() > 0.6 ? "0.5px" : "0px";
 
       speck.className = soft ? "dust-speck dust-speck--soft" : "dust-speck";

@@ -210,7 +210,7 @@ body.theme-explosion .atmosphere__theme {
 .dust-overlay {
   position: fixed;
   inset: 0;
-  z-index: 25;
+  z-index: 27;
   overflow: hidden;
   pointer-events: none;
 }
@@ -262,8 +262,8 @@ body.theme-explosion .atmosphere__theme {
   z-index: 26;
   pointer-events: none;
   background:
-    radial-gradient(120% 100% at 50% 44%, transparent 42%, rgba(26, 16, 6, .5) 78%, rgba(12, 7, 3, .85) 100%),
-    linear-gradient(180deg, rgba(64, 44, 20, .14), rgba(22, 14, 6, .16));
+    radial-gradient(120% 100% at 50% 44%, transparent 52%, rgba(26, 16, 6, .36) 80%, rgba(12, 7, 3, .68) 100%),
+    linear-gradient(180deg, rgba(64, 44, 20, .1), rgba(22, 14, 6, .12));
   mix-blend-mode: multiply;
   animation: filmFlicker 8s steps(2, end) infinite;
   will-change: opacity;
@@ -700,12 +700,13 @@ body.theme-explosion .atmosphere__theme {
   z-index: 1;
   width: min(560px, 40vw);
   padding: 22px;
-  border: 1px solid rgba(198, 184, 158, .18);
+  border: 1px solid rgba(198, 184, 158, .34);
   border-radius: 3px;
-  background: rgba(20, 16, 10, .62);
+  background: rgba(52, 43, 29, .72);
   box-shadow:
     0 24px 60px -30px rgba(0, 0, 0, .9),
-    inset 0 1px 0 rgba(255, 255, 255, .04);
+    0 0 44px -18px rgba(198, 184, 158, .28),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
   backdrop-filter: blur(12px) saturate(110%);
   -webkit-backdrop-filter: blur(12px) saturate(110%);
   opacity: 0;
@@ -899,14 +900,14 @@ body.theme-explosion .atmosphere__theme {
   line-height: .86;
   letter-spacing: .008em;
   text-transform: uppercase;
-  color: #e8d8b4;
+  color: #f2e6c9;
   text-wrap: balance;
   text-shadow: 0 4px 48px rgba(0, 0, 0, .82);
 }
 
 .slide__title .t-steel {
   font-weight: 400;
-  color: #bfae8a;
+  color: #cdbc9a;
 }
 
 .slide__title .t-blood {
@@ -923,7 +924,7 @@ body.theme-explosion .atmosphere__theme {
   font-weight: 300;
   line-height: 1.58;
   letter-spacing: .01em;
-  color: #d3c2a0;
+  color: #e2d4b8;
   text-wrap: pretty;
   text-shadow: 0 2px 24px rgba(0, 0, 0, .85);
 }
@@ -938,7 +939,7 @@ body.theme-explosion .atmosphere__theme {
   font-weight: 400;
   line-height: 1.36;
   letter-spacing: .005em;
-  color: #e9d7b3;
+  color: #f1e3c3;
 }
 
 .slide__lead--quote::before {
@@ -974,7 +975,7 @@ body.theme-explosion .atmosphere__theme {
   font-weight: 300;
   line-height: 1.82;
   letter-spacing: .005em;
-  color: #b3a284;
+  color: #c6b89b;
   text-wrap: pretty;
   text-shadow: 0 2px 20px rgba(0, 0, 0, .85);
 }
