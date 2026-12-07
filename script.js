@@ -36,6 +36,7 @@
   let touchStartX = null;
   let touchStartY = null;
   let firebaseDb = null;
+  let memoryDotsStarted = false;
 
   const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
   if (hashMatch) {
@@ -188,6 +189,10 @@
     nextBtn.disabled = current === total - 1;
     slides[current].scrollTop = 0;
     publishState();
+
+    if (current === total - 1) {
+      triggerMemoryDots(slides[current].dataset.transition === "fade" ? 2800 : 150);
+    }
   }
 
   function publishState() {
@@ -309,24 +314,38 @@
     layer.appendChild(fragment);
   }
 
+  function triggerMemoryDots(delay = 150) {
+    if (memoryDotsStarted) return;
+
+    const layer = document.getElementById("memory-dots");
+    if (!layer) return;
+
+    memoryDotsStarted = true;
+
+    window.setTimeout(() => {
+      layer.classList.add("is-fading");
+      window.setTimeout(() => layer.classList.add("is-hidden"), 2000);
+    }, delay);
+  }
+
   function buildDustOverlay() {
     if (reducedMotion.matches) return;
 
     const layer = document.getElementById("dust-overlay");
     if (!layer) return;
 
-    const count = window.innerWidth < 720 ? 12 : 18;
+    const count = window.innerWidth < 720 ? 20 : 30;
     const fragment = document.createDocumentFragment();
 
     for (let index = 0; index < count; index += 1) {
       const speck = document.createElement("span");
-      const size = (0.8 + Math.random() * 1.1).toFixed(1);
+      const size = (1 + Math.random() * 1.5).toFixed(1);
       const duration = (24 + Math.random() * 30).toFixed(1);
       const delay = (-Math.random() * 50).toFixed(1);
       const driftX = (Math.random() * 80 - 40).toFixed(0);
       const driftY = (Math.random() * 90 - 45).toFixed(0);
-      const opacity = (0.14 + Math.random() * 0.16).toFixed(2);
-      const blur = Math.random() > 0.7 ? "0.6px" : "0px";
+      const opacity = (0.16 + Math.random() * 0.2).toFixed(2);
+      const blur = Math.random() > 0.7 ? "0.8px" : "0px";
 
       speck.className = "dust-speck";
       speck.style.setProperty("--x", `${Math.random() * 100}%`);
