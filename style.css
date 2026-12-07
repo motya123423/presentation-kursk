@@ -667,9 +667,11 @@ body.theme-explosion .atmosphere__theme {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--dot-color, rgba(233, 221, 197, .7));
-  box-shadow: 0 0 10px rgba(230, 182, 110, .35);
-  opacity: .85;
+  background: rgba(246, 241, 230, .95);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, .35),
+    0 0 10px rgba(242, 234, 216, .55);
+  opacity: .9;
   will-change: transform, opacity;
 }
 
@@ -684,7 +686,7 @@ body.theme-explosion .atmosphere__theme {
 
 @keyframes dotOut {
   0% {
-    opacity: .85;
+    opacity: .9;
     transform: scale(1);
   }
   100% {

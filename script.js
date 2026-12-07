@@ -381,11 +381,7 @@
 
     for (let index = 0; index < 118; index += 1) {
       const dot = document.createElement("span");
-      const ratio = index / 117;
-      const hue = 46 - ratio * 30;
-      const light = 76 - ratio * 24;
       dot.style.setProperty("--i", index);
-      dot.style.setProperty("--dot-color", `hsla(${hue.toFixed(0)}, 62%, ${light.toFixed(0)}%, .72)`);
       fragment.appendChild(dot);
     }
 
