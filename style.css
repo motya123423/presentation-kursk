@@ -1707,10 +1707,6 @@ body.fx-fade .slide.is-active .slide__inner {
   opacity: 0;
 }
 
-.slide.is-active[data-theme="explosion"] {
-  animation: boomShake .55s cubic-bezier(.36, .07, .19, .97) .1s both;
-}
-
 .slide.is-active[data-theme="explosion"] .shockwave__flash {
   animation: shockFlash 1s ease-out .12s both;
 }
