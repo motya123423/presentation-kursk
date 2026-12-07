@@ -593,6 +593,10 @@ body.theme-explosion .atmosphere__theme {
   height: 100%;
 }
 
+.slide[data-chapter^="08"] .slide__visual {
+  opacity: .5;
+}
+
 .slide__photo {
   position: absolute;
   inset: 0;
