@@ -604,9 +604,9 @@ body.theme-explosion .atmosphere__theme {
   font-weight: 700;
   line-height: .78;
   letter-spacing: -.06em;
-  color: rgba(214, 199, 170, .32);
-  -webkit-text-stroke: 1.5px rgba(238, 226, 202, .6);
-  text-shadow: 0 0 70px rgba(198, 184, 158, .12);
+  color: rgba(224, 210, 182, .45);
+  -webkit-text-stroke: 1.5px rgba(242, 231, 208, .85);
+  text-shadow: 0 0 70px rgba(198, 184, 158, .16);
   pointer-events: none;
   user-select: none;
 }
