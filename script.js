@@ -324,7 +324,7 @@
 
     window.setTimeout(() => {
       layer.classList.add("is-fading");
-      window.setTimeout(() => layer.classList.add("is-hidden"), 2000);
+      window.setTimeout(() => layer.classList.add("is-hidden"), 4000);
     }, delay);
   }
 
