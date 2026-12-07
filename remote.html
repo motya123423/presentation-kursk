@@ -934,6 +934,18 @@
         });
       });
 
+      fulltextToggle.addEventListener("click", () => {
+        const open = fulltext.classList.toggle("is-open");
+        fulltext.setAttribute("aria-hidden", open ? "false" : "true");
+        fulltextToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        fulltextToggle.textContent = open ? "Скрыть текст" : "Полный текст";
+        if (open) {
+          const active = fulltextItems[currentSlide];
+          if (active) active.scrollIntoView({ block: "start" });
+        }
+        if (navigator.vibrate) navigator.vibrate(8);
+      });
+
       renderSlide();
 
       if (!window.firebase || !firebase.database) {
@@ -953,19 +965,7 @@
           const slide = Number(snapshot.val());
           if (Number.isInteger(slide) && slide >= 1 && slide <= reportSlides.length) {
             currentSlide = slide - 1;
-      fulltextToggle.addEventListener("click", () => {
-        const open = fulltext.classList.toggle("is-open");
-        fulltext.setAttribute("aria-hidden", open ? "false" : "true");
-        fulltextToggle.setAttribute("aria-expanded", open ? "true" : "false");
-        fulltextToggle.textContent = open ? "Скрыть текст" : "Полный текст";
-        if (open) {
-          const active = fulltextItems[currentSlide];
-          if (active) active.scrollIntoView({ block: "start" });
-        }
-        if (navigator.vibrate) navigator.vibrate(8);
-      });
-
-      renderSlide();
+            renderSlide();
           }
         }, () => {});
 
