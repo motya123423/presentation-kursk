@@ -259,7 +259,7 @@ body.theme-explosion .atmosphere__theme {
 .film-age {
   position: fixed;
   inset: 0;
-  z-index: 26;
+  z-index: 15;
   pointer-events: none;
   background:
     radial-gradient(120% 100% at 50% 44%, transparent 52%, rgba(26, 16, 6, .36) 80%, rgba(12, 7, 3, .68) 100%),
@@ -511,7 +511,7 @@ body.theme-explosion .atmosphere__theme {
   letter-spacing: .22em;
   line-height: 1.4;
   text-transform: uppercase;
-  color: rgba(188, 173, 148, .5);
+  color: rgba(200, 187, 163, .72);
   pointer-events: none;
 }
 
@@ -985,29 +985,30 @@ body.theme-explosion .atmosphere__theme {
   align-items: center;
   gap: 14px;
   font-family: var(--font-display);
-  font-size: clamp(.56rem, .66vw, .64rem);
-  letter-spacing: .24em;
+  font-size: clamp(.62rem, .72vw, .72rem);
+  letter-spacing: .2em;
   text-transform: uppercase;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .95);
 }
 
 .meta-tag {
   flex: none;
   padding: 7px 12px 6px;
-  border: 1px solid rgba(198, 184, 158, .18);
+  border: 1px solid rgba(198, 184, 158, .4);
   border-radius: 2px;
-  background: rgba(22, 17, 11, .42);
-  color: rgba(208, 194, 170, .72);
+  background: rgba(34, 27, 17, .78);
+  color: rgba(238, 226, 203, .96);
 }
 
 .meta-line {
   flex: none;
   width: clamp(26px, 4vw, 56px);
   height: 1px;
-  background: linear-gradient(90deg, rgba(210, 196, 172, .35), rgba(210, 196, 172, .05));
+  background: linear-gradient(90deg, rgba(214, 200, 176, .6), rgba(214, 200, 176, .1));
 }
 
 .meta-note {
-  color: rgba(158, 145, 124, .5);
+  color: rgba(204, 191, 166, .85);
 }
 
 .reveal {
@@ -1119,7 +1120,7 @@ body.theme-explosion .atmosphere__theme {
   font-size: .52rem;
   letter-spacing: .3em;
   text-transform: uppercase;
-  color: rgba(164, 150, 128, .42);
+  color: rgba(196, 183, 160, .68);
   pointer-events: none;
 }
 
