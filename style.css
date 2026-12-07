@@ -222,15 +222,11 @@ body.theme-explosion .atmosphere__theme {
   width: var(--s);
   height: var(--s);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(206, 200, 188, var(--o)) 0%, rgba(206, 200, 188, calc(var(--o) * .45)) 48%, transparent 72%);
+  background: radial-gradient(circle, rgba(212, 204, 189, var(--o)) 0%, rgba(212, 204, 189, calc(var(--o) * .5)) 45%, transparent 70%);
   filter: blur(var(--blur, 0));
   opacity: 0;
   animation: particleFloat var(--dur) ease-in-out var(--delay) infinite alternate;
   will-change: transform, opacity;
-}
-
-.dust-speck--soft {
-  mix-blend-mode: screen;
 }
 
 .dust-scratch {

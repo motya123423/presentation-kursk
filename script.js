@@ -409,19 +409,19 @@
     if (!layer) return;
 
     const compact = window.innerWidth < 720;
-    const count = compact ? 16 : 26;
+    const count = compact ? 24 : 40;
     const fragment = document.createDocumentFragment();
 
     for (let index = 0; index < count; index += 1) {
       const speck = document.createElement("span");
-      const soft = Math.random() > 0.3;
-      const size = (soft ? 4 + Math.random() * 9 : 1.4 + Math.random() * 1.6).toFixed(1);
-      const duration = (34 + Math.random() * 46).toFixed(1);
+      const soft = Math.random() > 0.35;
+      const size = (soft ? 3 + Math.random() * 4 : 1.5 + Math.random() * 1.6).toFixed(1);
+      const duration = (30 + Math.random() * 42).toFixed(1);
       const delay = (-Math.random() * 60).toFixed(1);
-      const driftX = (Math.random() * 120 - 60).toFixed(0);
-      const driftY = (Math.random() * 140 - 50).toFixed(0);
-      const opacity = (soft ? 0.12 + Math.random() * 0.16 : 0.22 + Math.random() * 0.16).toFixed(2);
-      const blur = soft ? `${(1.2 + Math.random() * 2.4).toFixed(1)}px` : Math.random() > 0.6 ? "0.6px" : "0px";
+      const driftX = (Math.random() * 140 - 70).toFixed(0);
+      const driftY = (Math.random() * 160 - 60).toFixed(0);
+      const opacity = (soft ? 0.28 + Math.random() * 0.22 : 0.45 + Math.random() * 0.3).toFixed(2);
+      const blur = soft ? `${(0.8 + Math.random() * 1.4).toFixed(1)}px` : Math.random() > 0.6 ? "0.5px" : "0px";
 
       speck.className = soft ? "dust-speck dust-speck--soft" : "dust-speck";
       speck.style.setProperty("--x", `${Math.random() * 100}%`);
@@ -436,7 +436,7 @@
       fragment.appendChild(speck);
     }
 
-    const scratches = compact ? 2 : 4;
+    const scratches = compact ? 3 : 5;
 
     for (let index = 0; index < scratches; index += 1) {
       const scratch = document.createElement("span");
@@ -444,7 +444,7 @@
       scratch.style.setProperty("--x", `${6 + Math.random() * 88}%`);
       scratch.style.setProperty("--y", `${Math.random() * 70}%`);
       scratch.style.setProperty("--h", `${12 + Math.random() * 40}vh`);
-      scratch.style.setProperty("--so", (0.05 + Math.random() * 0.08).toFixed(2));
+      scratch.style.setProperty("--so", (0.08 + Math.random() * 0.12).toFixed(2));
       scratch.style.setProperty("--dur", `${6 + Math.random() * 10}s`);
       scratch.style.setProperty("--delay", `${-Math.random() * 12}s`);
       fragment.appendChild(scratch);
