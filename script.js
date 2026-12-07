@@ -27,7 +27,6 @@
   const THEME_CLASSES = ["theme-history", "theme-memorial", "theme-explosion"];
   const TYPE_STEP = 0.017;
   const CHAR_DURATION = 0.4;
-  const TITLE_START = 0.42;
 
   const pad = (value) => String(value).padStart(2, "0");
 
@@ -112,17 +111,66 @@
   function prepareSlides() {
     slides.forEach((slide) => {
       const title = slide.querySelector(".slide__title");
+      const quote = slide.querySelector(".slide__lead--quote");
       const lead = slide.querySelector(".slide__lead");
       const rest = slide.querySelector(".slide__text");
       const meta = slide.querySelector(".slide__meta");
 
-      const titleTicks = prepareTypewriter(title, TITLE_START);
-      const leadStart = TITLE_START + titleTicks * TYPE_STEP + 0.28;
-      const leadTicks = prepareTypewriter(lead, leadStart);
-      const restDelay = leadStart + leadTicks * TYPE_STEP + CHAR_DURATION + 0.12;
+      let delay = 0.18;
 
-      if (rest) rest.style.setProperty("--d", `${restDelay.toFixed(2)}s`);
-      if (meta) meta.style.setProperty("--d", `${(restDelay + 0.32).toFixed(2)}s`);
+      if (title) {
+        title.classList.add("reveal");
+        title.style.setProperty("--d", `${delay.toFixed(2)}s`);
+        delay += 0.42;
+      }
+
+      if (quote) {
+        const ticks = prepareTypewriter(quote, delay + 0.12);
+        delay = delay + 0.12 + ticks * TYPE_STEP + CHAR_DURATION + 0.24;
+      } else if (lead) {
+        lead.classList.add("reveal");
+        lead.style.setProperty("--d", `${delay.toFixed(2)}s`);
+        delay += 0.42;
+      }
+
+      if (rest) {
+        rest.classList.add("reveal");
+        rest.style.setProperty("--d", `${delay.toFixed(2)}s`);
+        delay += 0.3;
+      }
+
+      if (meta) {
+        meta.classList.add("reveal");
+        meta.style.setProperty("--d", `${delay.toFixed(2)}s`);
+      }
+    });
+  }
+
+  function animateCounters(slide) {
+    slide.querySelectorAll("[data-count]").forEach((el) => {
+      const target = parseFloat(el.getAttribute("data-count"));
+      if (!Number.isFinite(target)) return;
+
+      const suffix = el.getAttribute("data-suffix") || "";
+      const decimals = Number(el.getAttribute("data-decimals") || 0);
+
+      if (reducedMotion.matches) {
+        el.textContent = target.toFixed(decimals) + suffix;
+        return;
+      }
+
+      const duration = Number(el.getAttribute("data-count-duration") || 1600);
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = (target * eased).toFixed(decimals) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+
+      el.textContent = (0).toFixed(decimals) + suffix;
+      requestAnimationFrame(step);
     });
   }
 
@@ -188,6 +236,7 @@
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
     slides[current].scrollTop = 0;
+    animateCounters(slides[current]);
     publishState();
 
     if (current === total - 1) {
@@ -299,6 +348,31 @@
     goTo(index, { updateHash: false });
   });
 
+  function initParallax() {
+    if (reducedMotion.matches) return;
+
+    let pending = false;
+
+    deck.addEventListener("pointermove", (event) => {
+      if (event.pointerType && event.pointerType !== "mouse") return;
+      if (pending) return;
+
+      pending = true;
+      window.requestAnimationFrame(() => {
+        const nx = event.clientX / window.innerWidth - 0.5;
+        const ny = event.clientY / window.innerHeight - 0.5;
+        document.documentElement.style.setProperty("--par-x", `${(-nx * 14).toFixed(2)}px`);
+        document.documentElement.style.setProperty("--par-y", `${(-ny * 10).toFixed(2)}px`);
+        pending = false;
+      });
+    }, { passive: true });
+
+    document.addEventListener("mouseleave", () => {
+      document.documentElement.style.setProperty("--par-x", "0px");
+      document.documentElement.style.setProperty("--par-y", "0px");
+    });
+  }
+
   function buildMemoryDots() {
     const layer = document.getElementById("memory-dots");
     if (!layer) return;
@@ -402,6 +476,7 @@
   buildMemoryDots();
   buildParticles();
   buildDustOverlay();
+  initParallax();
   initRemoteControl();
   render();
 })();

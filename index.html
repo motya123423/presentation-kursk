@@ -133,6 +133,10 @@
       <div class="slide__photo slide__photo--contain" style="--photo: url('images/kursk-1.jpg')" aria-hidden="true">
         <img src="images/kursk-1.jpg" alt="" decoding="async">
       </div>
+      <figure class="photo-frame photo-frame--left" aria-hidden="true">
+        <img src="images/kursk-1.jpg" alt="АПЛ К-141 «Курск» у причала" decoding="async">
+        <figcaption class="photo-frame__cap"><span>АПЛ К-141 «Курск»</span><span>Фото · открытые источники</span></figcaption>
+      </figure>
       <div class="slide__inner">
         <div class="slide__content">
           <p class="slide__kicker reveal" style="--d:.18s">Глава 02 · К-141</p>
@@ -142,7 +146,7 @@
           <div class="slide__meta reveal">
             <span class="meta-tag">К-141</span>
             <span class="meta-line" aria-hidden="true"></span>
-            <span class="meta-note">154 м · 118 человек</span>
+            <span class="meta-note"><span data-count="154">154</span> м · <span data-count="118">118</span> человек</span>
           </div>
         </div>
       </div>
@@ -215,7 +219,7 @@
         <div class="geo-depth">
           <div class="geo-depth__head">
             <span>Глубина</span>
-            <strong>108 м</strong>
+            <strong data-count="108" data-suffix=" м">108 м</strong>
           </div>
           <div class="geo-depth__track"><span></span></div>
           <div class="geo-depth__ticks">
@@ -230,6 +234,11 @@
           <h1 class="slide__title">12 августа<br><span class="t-steel">2000 года</span></h1>
           <p class="slide__lead">Лодка вышла на плановые учения в Баренцево море.</p>
           <p class="slide__text reveal">Задача была простой, но этот день стал роковым для всего экипажа.</p>
+          <ol class="timeline" aria-label="Хроника 12 августа 2000 года">
+            <li class="timeline__item"><span class="timeline__time">11:28</span><span class="timeline__desc">Первый взрыв в первом отсеке</span></li>
+            <li class="timeline__item"><span class="timeline__time">11:30</span><span class="timeline__desc">Детонация боезапаса</span></li>
+            <li class="timeline__item"><span class="timeline__time">108 м</span><span class="timeline__desc">Лодка ложится на грунт</span></li>
+          </ol>
           <div class="slide__meta reveal">
             <span class="meta-tag">12 августа</span>
             <span class="meta-line" aria-hidden="true"></span>
@@ -240,6 +249,11 @@
     </section>
 
     <section class="slide slide--reverse" data-chapter="04 · Взрыв" data-theme="explosion" data-transition="soft" aria-label="Глава 4" aria-hidden="true">
+      <div class="shockwave" aria-hidden="true">
+        <span class="shockwave__flash"></span>
+        <span class="shockwave__ring"></span>
+        <span class="shockwave__ring shockwave__ring--2"></span>
+      </div>
       <div class="tragedy-beam" aria-hidden="true"><span></span></div>
       <div class="slide__photo" aria-hidden="true">
         <img src="images/kursk-2.jpg" alt="" decoding="async">
@@ -264,6 +278,10 @@
       <div class="slide__photo slide__photo--contain" style="--photo: url('images/kursk-3.jpg')" aria-hidden="true">
         <img src="images/kursk-3.jpg" alt="" decoding="async">
       </div>
+      <figure class="photo-frame photo-frame--right" aria-hidden="true">
+        <img src="images/kursk-3.jpg" alt="Схема отсеков АПЛ К-141 «Курск»" decoding="async">
+        <figcaption class="photo-frame__cap"><span>Схема отсеков К-141</span><span>Открытые источники</span></figcaption>
+      </figure>
       <div class="slide__inner">
         <div class="slide__content">
           <p class="slide__kicker reveal" style="--d:.18s">Глава 05 · Девятый отсек</p>
@@ -407,7 +425,7 @@
           </defs>
           <rect x="30" y="150" width="660" height="620" fill="url(#v8-dots)" opacity=".55"/>
           <circle cx="340" cy="450" r="280" fill="none" stroke="#a9bcc7" stroke-opacity=".1"/>
-          <text x="340" y="580" text-anchor="middle" font-family="Roboto Condensed, Arial Narrow, sans-serif" font-size="300" font-weight="700" letter-spacing="-10" fill="#c6d4db" fill-opacity=".05" stroke="#b9c9d2" stroke-opacity=".38" stroke-width="1.2">118</text>
+          <text x="340" y="580" text-anchor="middle" font-family="Roboto Condensed, Arial Narrow, sans-serif" font-size="300" font-weight="700" letter-spacing="-10" fill="#c6d4db" fill-opacity=".05" stroke="#b9c9d2" stroke-opacity=".38" stroke-width="1.2" data-count="118">118</text>
           <g stroke="#c6d5dd" stroke-opacity=".16">
             <line x1="20" y1="300" x2="720" y2="300"/>
             <line x1="20" y1="470" x2="720" y2="470"/>
@@ -438,8 +456,12 @@
     </section>
 
     <section class="slide" data-chapter="09 · Память" data-theme="memorial" data-transition="fade" aria-label="Глава 9" aria-hidden="true">
-      <div class="slide__photo slide__photo--contain" style="--photo: url('images/kursk-4.jpg')" aria-hidden="true">
+      <div class="slide__photo slide__photo--contain slide__photo--hero" style="--photo: url('images/kursk-4.jpg')" aria-hidden="true">
         <img src="images/kursk-4.jpg" alt="" decoding="async">
+      </div>
+      <div class="slide__photo-cap" aria-hidden="true">
+        <span>Мемориал «Курск» · 118 имён</span>
+        <span>Фото · открытые источники</span>
       </div>
       <div class="memory-dots" id="memory-dots" aria-hidden="true"></div>
       <div class="slide__inner">
