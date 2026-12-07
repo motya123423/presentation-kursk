@@ -408,18 +408,19 @@
     const layer = document.getElementById("dust-overlay");
     if (!layer) return;
 
-    const count = window.innerWidth < 720 ? 20 : 30;
+    const count = window.innerWidth < 720 ? 40 : 70;
     const fragment = document.createDocumentFragment();
 
     for (let index = 0; index < count; index += 1) {
       const speck = document.createElement("span");
-      const size = (1 + Math.random() * 1.5).toFixed(1);
-      const duration = (24 + Math.random() * 30).toFixed(1);
+      const big = Math.random() > 0.72;
+      const size = (big ? 3 + Math.random() * 4.5 : 1.6 + Math.random() * 2).toFixed(1);
+      const duration = (12 + Math.random() * 26).toFixed(1);
       const delay = (-Math.random() * 50).toFixed(1);
-      const driftX = (Math.random() * 80 - 40).toFixed(0);
-      const driftY = (Math.random() * 90 - 45).toFixed(0);
-      const opacity = (0.16 + Math.random() * 0.2).toFixed(2);
-      const blur = Math.random() > 0.7 ? "0.8px" : "0px";
+      const driftX = (Math.random() * 200 - 100).toFixed(0);
+      const driftY = (Math.random() * 260 - 90).toFixed(0);
+      const opacity = (0.5 + Math.random() * 0.45).toFixed(2);
+      const blur = big ? "2.5px" : Math.random() > 0.6 ? "0.8px" : "0px";
 
       speck.className = "dust-speck";
       speck.style.setProperty("--x", `${Math.random() * 100}%`);

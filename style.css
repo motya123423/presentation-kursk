@@ -222,7 +222,8 @@ body.theme-explosion .atmosphere__theme {
   width: var(--s);
   height: var(--s);
   border-radius: 50%;
-  background: rgba(235, 243, 247, var(--o));
+  background: radial-gradient(circle, rgba(242, 249, 252, var(--o)) 0%, rgba(224, 239, 246, calc(var(--o) * .35)) 42%, transparent 72%);
+  box-shadow: 0 0 calc(var(--s) * 2) rgba(210, 232, 240, .22);
   filter: blur(var(--blur, 0));
   opacity: 0;
   animation: particleFloat var(--dur) ease-in-out var(--delay) infinite alternate;
