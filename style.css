@@ -657,19 +657,19 @@ body.theme-explosion .atmosphere__theme {
   right: clamp(28px, 7vw, 110px);
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(20, 6px);
-  gap: clamp(8px, .8vw, 11px);
+  grid-template-columns: repeat(20, 8px);
+  gap: clamp(7px, .7vw, 10px);
   transform: translateY(-50%);
   pointer-events: none;
 }
 
 .memory-dots span {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: rgba(233, 221, 197, .55);
-  box-shadow: 0 0 7px rgba(214, 198, 170, .18);
-  opacity: .55;
+  background: var(--dot-color, rgba(233, 221, 197, .7));
+  box-shadow: 0 0 10px rgba(230, 182, 110, .35);
+  opacity: .85;
   will-change: transform, opacity;
 }
 
@@ -684,7 +684,7 @@ body.theme-explosion .atmosphere__theme {
 
 @keyframes dotOut {
   0% {
-    opacity: .55;
+    opacity: .85;
     transform: scale(1);
   }
   100% {
