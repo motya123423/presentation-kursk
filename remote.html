@@ -327,6 +327,177 @@
       font-size: 1rem;
     }
 
+    /* --- enhanced controls --- */
+    .control {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 66px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(198, 184, 158, .22);
+      background:
+        linear-gradient(180deg, rgba(30, 34, 40, .92), rgba(8, 11, 15, .96));
+      color: #f3efe6;
+      letter-spacing: .16em;
+      box-shadow:
+        0 16px 32px -18px rgba(0, 0, 0, .95),
+        inset 0 1px 0 rgba(255, 255, 255, .09),
+        inset 0 -16px 26px -20px rgba(0, 0, 0, .9);
+      transition:
+        transform .18s cubic-bezier(.2, .7, .3, 1),
+        border-color .3s ease,
+        box-shadow .3s ease,
+        color .3s ease,
+        background .3s ease;
+    }
+
+    .control > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .control::before {
+      content: "";
+      position: absolute;
+      inset: -60% -20%;
+      z-index: 0;
+      background: linear-gradient(115deg,
+        transparent 38%,
+        rgba(255, 255, 255, .16) 49%,
+        rgba(255, 255, 255, .04) 56%,
+        transparent 66%);
+      transform: translateX(-130%);
+      animation: controlSweep 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .controls .control:nth-child(2)::before { animation-delay: 1.1s; }
+    .controls .control:nth-child(3)::before { animation-delay: 2.2s; }
+
+    .control--prev {
+      color: rgba(238, 231, 218, .92);
+    }
+
+    .control--next {
+      border-color: rgba(230, 202, 152, .55);
+      background:
+        linear-gradient(180deg, rgba(84, 62, 32, .96), rgba(32, 23, 12, .98));
+      color: #ffe9c4;
+      box-shadow:
+        0 18px 38px -18px rgba(180, 130, 60, .55),
+        inset 0 1px 0 rgba(255, 244, 220, .22),
+        inset 0 -16px 26px -18px rgba(0, 0, 0, .85);
+      filter: drop-shadow(0 0 10px rgba(235, 190, 120, .3));
+      animation: nextPulse 3.6s ease-in-out infinite;
+    }
+
+    .control--next::before {
+      background: linear-gradient(115deg,
+        transparent 36%,
+        rgba(255, 240, 208, .34) 48%,
+        rgba(255, 240, 208, .08) 56%,
+        transparent 66%);
+    }
+
+    .control:hover {
+      border-color: rgba(232, 224, 208, .6);
+      color: #fff8ec;
+      transform: translateY(-2px);
+      box-shadow:
+        0 22px 42px -18px rgba(0, 0, 0, .95),
+        0 0 22px -10px rgba(230, 214, 186, .5),
+        inset 0 1px 0 rgba(255, 255, 255, .14);
+    }
+
+    .control--next:hover {
+      border-color: rgba(255, 224, 170, .85);
+      box-shadow:
+        0 24px 46px -16px rgba(180, 130, 60, .7),
+        inset 0 1px 0 rgba(255, 246, 226, .3);
+    }
+
+    .control:active {
+      transform: translateY(1px) scale(.97);
+      box-shadow:
+        0 8px 18px -12px rgba(0, 0, 0, .95),
+        inset 0 3px 12px rgba(0, 0, 0, .6);
+    }
+
+    .control:focus-visible {
+      outline: 1px solid rgba(240, 232, 216, .9);
+      outline-offset: 3px;
+    }
+
+    .control__arrow {
+      display: inline-block;
+      font-size: 1.4rem;
+      font-weight: 400;
+      line-height: 1;
+      color: rgba(232, 222, 202, .85);
+      transition: transform .3s cubic-bezier(.2, .7, .3, 1);
+    }
+
+    .control:hover .control__arrow--left { transform: translateX(-5px); }
+    .control:hover .control__arrow--right { transform: translateX(5px); }
+    .control--next .control__arrow { color: #ffdcaa; }
+
+    .control--start {
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: clamp(.54rem, 2.2vw, .64rem);
+      letter-spacing: .12em;
+      color: rgba(228, 218, 200, .9);
+      background: rgba(6, 9, 12, .7);
+    }
+
+    .control--start .control__arrow {
+      font-size: 1.02rem;
+    }
+
+    .control--start:hover .control__arrow {
+      transform: rotate(-180deg);
+    }
+
+    .control .ripple {
+      position: absolute;
+      z-index: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 255, 255, .4), transparent 62%);
+      transform: scale(0);
+      opacity: .8;
+      animation: rippleOut .65s ease-out forwards;
+    }
+
+    @keyframes controlSweep {
+      0%,
+      58% {
+        transform: translateX(-130%);
+      }
+      78%,
+      100% {
+        transform: translateX(130%);
+      }
+    }
+
+    @keyframes nextPulse {
+      0%,
+      100% {
+        filter: drop-shadow(0 0 10px rgba(235, 190, 120, .28));
+      }
+      50% {
+        filter: drop-shadow(0 0 20px rgba(235, 190, 120, .52));
+      }
+    }
+
+    @keyframes rippleOut {
+      to {
+        transform: scale(1);
+        opacity: 0;
+      }
+    }
+
     @keyframes blink {
       0%,
       100% {
@@ -335,6 +506,104 @@
       50% {
         opacity: .35;
       }
+    }
+
+    .fulltext-toggle {
+      position: fixed;
+      right: clamp(16px, 4vw, 32px);
+      bottom: calc(104px + env(safe-area-inset-bottom));
+      z-index: 70;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 202, 152, .45);
+      background: linear-gradient(180deg, rgba(60, 44, 24, .92), rgba(20, 15, 8, .96));
+      color: #ffe9c4;
+      font-family: var(--font-display);
+      font-size: clamp(.6rem, 2.4vw, .72rem);
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow:
+        0 14px 30px -16px rgba(0, 0, 0, .9),
+        0 0 22px -10px rgba(235, 190, 120, .45),
+        inset 0 1px 0 rgba(255, 244, 220, .2);
+      transition: transform .18s ease, box-shadow .3s ease, background .3s ease;
+    }
+
+    .fulltext-toggle::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffd9a6;
+      box-shadow: 0 0 8px rgba(255, 210, 150, .8);
+    }
+
+    .fulltext-toggle:hover { transform: translateY(-1px); }
+    .fulltext-toggle:active { transform: scale(.97); }
+
+    .fulltext {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      overflow-y: auto;
+      padding: 0 clamp(18px, 5vw, 40px) 150px;
+      background:
+        radial-gradient(90% 60% at 50% 0%, rgba(40, 30, 16, .55), transparent 60%),
+        rgba(2, 3, 5, .94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .fulltext.is-open { display: block; }
+
+    .fulltext__inner {
+      width: min(720px, 100%);
+      margin: 0 auto;
+      padding: max(56px, env(safe-area-inset-top)) 0 20px;
+    }
+
+    .fulltext__chapter {
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: rgba(214, 201, 178, .8);
+    }
+
+    .fulltext__title {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 7vw, 3rem);
+      font-weight: 700;
+      line-height: .96;
+      letter-spacing: .01em;
+      text-transform: uppercase;
+      color: #f4ecda;
+      text-wrap: balance;
+    }
+
+    .fulltext__text {
+      margin: 0;
+      font-size: clamp(1.05rem, 4.4vw, 1.3rem);
+      font-weight: 300;
+      line-height: 1.8;
+      letter-spacing: .002em;
+      color: #efe8da;
+      text-wrap: pretty;
+    }
+
+    .controls {
+      position: relative;
+      z-index: 60;
     }
 
     @media (max-width: 480px) {
@@ -430,19 +699,29 @@
     </article>
 
     <footer class="controls" role="group" aria-label="Управление слайдами">
-      <button class="control" type="button" data-command="prev">
-        <span class="control__arrow" aria-hidden="true">←</span>
+      <button class="control control--prev" type="button" data-command="prev">
+        <span class="control__arrow control__arrow--left" aria-hidden="true">←</span>
         <span>Назад</span>
       </button>
       <button class="control control--start" type="button" data-command="start">
         <span class="control__arrow" aria-hidden="true">⟲</span>
         <span>Сначала</span>
       </button>
-      <button class="control" type="button" data-command="next">
+      <button class="control control--next" type="button" data-command="next">
         <span>Вперёд</span>
-        <span class="control__arrow" aria-hidden="true">→</span>
+        <span class="control__arrow control__arrow--right" aria-hidden="true">→</span>
       </button>
     </footer>
+
+    <button class="fulltext-toggle" id="fulltext-toggle" type="button" aria-controls="fulltext" aria-expanded="false">Полный текст</button>
+
+    <div class="fulltext" id="fulltext" aria-hidden="true">
+      <div class="fulltext__inner">
+        <div class="fulltext__chapter" id="fulltext-chapter"></div>
+        <h2 class="fulltext__title" id="fulltext-title"></h2>
+        <p class="fulltext__text" id="fulltext-text"></p>
+      </div>
+    </div>
   </main>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -515,6 +794,11 @@
       const status = document.getElementById("status");
       const statusText = document.getElementById("status-text");
       const buttons = Array.from(document.querySelectorAll("[data-command]"));
+      const fulltext = document.getElementById("fulltext");
+      const fulltextToggle = document.getElementById("fulltext-toggle");
+      const fulltextChapter = document.getElementById("fulltext-chapter");
+      const fulltextTitle = document.getElementById("fulltext-title");
+      const fulltextText = document.getElementById("fulltext-text");
 
       let currentSlide = 0;
       let commandsRef = null;
@@ -531,7 +815,11 @@
         reportText.textContent = slide.text;
         counter.textContent = `${pad(currentSlide + 1)} / ${pad(reportSlides.length)}`;
         progressBar.style.width = `${((currentSlide + 1) / reportSlides.length) * 100}%`;
+        fulltextChapter.textContent = `Слайд ${pad(currentSlide + 1)} · полный текст`;
+        fulltextTitle.textContent = slide.title;
+        fulltextText.textContent = slide.text;
         report.scrollTop = 0;
+        fulltext.scrollTop = 0;
       }
 
       function setStatus(text, state) {
@@ -570,7 +858,27 @@
         sendCommand("start");
       }
 
+      function spawnRipple(button, event) {
+        const rect = button.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 1.3;
+        const ripple = document.createElement("span");
+        ripple.className = "ripple";
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        const x = (event.clientX || rect.left + rect.width / 2) - rect.left - size / 2;
+        const y = (event.clientY || rect.top + rect.height / 2) - rect.top - size / 2;
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        button.appendChild(ripple);
+        window.setTimeout(() => ripple.remove(), 700);
+      }
+
       buttons.forEach((button) => {
+        button.addEventListener("pointerdown", (event) => {
+          spawnRipple(button, event);
+          if (navigator.vibrate) navigator.vibrate(10);
+        });
+
         button.addEventListener("click", () => {
           const command = button.dataset.command;
           if (command === "prev") moveSlide(-1);
@@ -598,7 +906,16 @@
           const slide = Number(snapshot.val());
           if (Number.isInteger(slide) && slide >= 1 && slide <= reportSlides.length) {
             currentSlide = slide - 1;
-            renderSlide();
+      fulltextToggle.addEventListener("click", () => {
+        const open = fulltext.classList.toggle("is-open");
+        fulltext.setAttribute("aria-hidden", open ? "false" : "true");
+        fulltextToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        fulltextToggle.textContent = open ? "Скрыть текст" : "Полный текст";
+        if (open) fulltext.scrollTop = 0;
+        if (navigator.vibrate) navigator.vibrate(8);
+      });
+
+      renderSlide();
           }
         }, () => {});
 
