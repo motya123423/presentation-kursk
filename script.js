@@ -12,6 +12,15 @@
   const chapterEl = document.getElementById("chapterLabel");
   const dotsEl = document.getElementById("dots");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const firebaseConfig = {
+    apiKey: "AIzaSyDNxKSgMk2bIvd_D0y0MGcb-N8cl_IKTj8",
+    authDomain: "presentation-kursk.firebaseapp.com",
+    databaseURL: "https://presentation-kursk-default-rtdb.firebaseio.com",
+    projectId: "presentation-kursk",
+    storageBucket: "presentation-kursk.firebasestorage.app",
+    messagingSenderId: "30678941224",
+    appId: "1:30678941224:web:45076b5f53595efa35bf1d"
+  };
 
   const FX_CLASSES = ["fx-dive", "fx-glitch", "fx-fade"];
   const FX_DURATIONS = { dive: 2600, glitch: 1400, fade: 3600 };
@@ -26,6 +35,7 @@
   let fxTimer = 0;
   let touchStartX = null;
   let touchStartY = null;
+  let firebaseDb = null;
 
   const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
   if (hashMatch) {
@@ -177,6 +187,51 @@
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
     slides[current].scrollTop = 0;
+    publishState();
+  }
+
+  function publishState() {
+    if (!firebaseDb) return;
+    firebaseDb.ref("state/currentSlide").set(current + 1).catch(() => {});
+  }
+
+  function initRemoteControl() {
+    if (!window.firebase || !firebase.database) return;
+
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+
+      firebaseDb = firebase.database();
+      const commandsRef = firebaseDb.ref("commands");
+
+      commandsRef.once("value", (snapshot) => {
+        const existing = new Set(Object.keys(snapshot.val() || {}));
+
+        commandsRef.on("child_added", (child) => {
+          if (existing.has(child.key)) return;
+
+          const command = child.val();
+
+          if (command === "next") {
+            goTo(current + 1);
+          } else if (command === "prev") {
+            goTo(current - 1);
+          } else if (command === "start") {
+            goTo(0, { force: true });
+          }
+
+          child.ref.remove().catch(() => {});
+        });
+      }, () => {});
+
+      firebaseDb.ref(".info/connected").on("value", (snapshot) => {
+        if (snapshot.val() === true) publishState();
+      }, () => {});
+    } catch (error) {
+      firebaseDb = null;
+    }
   }
 
   prevBtn.addEventListener("click", () => goTo(current - 1));
@@ -276,5 +331,6 @@
 
   prepareSlides();
   buildParticles();
+  initRemoteControl();
   render();
 })();
