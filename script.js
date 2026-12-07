@@ -294,6 +294,56 @@
     goTo(index, { updateHash: false });
   });
 
+  function buildMemoryDots() {
+    const layer = document.getElementById("memory-dots");
+    if (!layer) return;
+
+    const fragment = document.createDocumentFragment();
+
+    for (let index = 0; index < 118; index += 1) {
+      const dot = document.createElement("span");
+      dot.style.setProperty("--i", index);
+      fragment.appendChild(dot);
+    }
+
+    layer.appendChild(fragment);
+  }
+
+  function buildDustOverlay() {
+    if (reducedMotion.matches) return;
+
+    const layer = document.getElementById("dust-overlay");
+    if (!layer) return;
+
+    const count = window.innerWidth < 720 ? 12 : 18;
+    const fragment = document.createDocumentFragment();
+
+    for (let index = 0; index < count; index += 1) {
+      const speck = document.createElement("span");
+      const size = (0.8 + Math.random() * 1.1).toFixed(1);
+      const duration = (24 + Math.random() * 30).toFixed(1);
+      const delay = (-Math.random() * 50).toFixed(1);
+      const driftX = (Math.random() * 80 - 40).toFixed(0);
+      const driftY = (Math.random() * 90 - 45).toFixed(0);
+      const opacity = (0.14 + Math.random() * 0.16).toFixed(2);
+      const blur = Math.random() > 0.7 ? "0.6px" : "0px";
+
+      speck.className = "dust-speck";
+      speck.style.setProperty("--x", `${Math.random() * 100}%`);
+      speck.style.setProperty("--y", `${Math.random() * 100}%`);
+      speck.style.setProperty("--s", `${size}px`);
+      speck.style.setProperty("--dur", `${duration}s`);
+      speck.style.setProperty("--delay", `${delay}s`);
+      speck.style.setProperty("--dx", `${driftX}px`);
+      speck.style.setProperty("--dy", `${driftY}px`);
+      speck.style.setProperty("--o", opacity);
+      speck.style.setProperty("--blur", blur);
+      fragment.appendChild(speck);
+    }
+
+    layer.appendChild(fragment);
+  }
+
   function buildParticles() {
     if (reducedMotion.matches) return;
 
@@ -330,7 +380,9 @@
   }
 
   prepareSlides();
+  buildMemoryDots();
   buildParticles();
+  buildDustOverlay();
   initRemoteControl();
   render();
 })();

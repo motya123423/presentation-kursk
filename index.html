@@ -39,11 +39,6 @@
     <div class="atmosphere__depth"></div>
     <div class="atmosphere__haze"></div>
     <div class="atmosphere__theme"></div>
-    <div class="sonar" aria-hidden="true">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
     <div class="particles" id="particles"></div>
     <div class="grain"></div>
     <div class="scanlines"></div>
@@ -86,6 +81,11 @@
 
   <main class="deck" id="deck">
     <section class="slide is-active" data-chapter="01 · Пролог" data-theme="history" data-transition="soft" aria-label="Глава 1">
+      <div class="slide__sonar" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <g stroke="#9fb3bf" stroke-opacity=".1">
@@ -149,6 +149,11 @@
     </section>
 
     <section class="slide" data-chapter="03 · Хроника" data-theme="history" data-transition="soft" aria-label="Глава 3" aria-hidden="true">
+      <div class="slide__sonar" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <g stroke="#9fb3bf" stroke-opacity=".08">
@@ -186,6 +191,39 @@
           </g>
         </svg>
       </div>
+      <aside class="geo-card" aria-hidden="true">
+        <div class="geo-card__head">
+          <span>Район учений</span>
+          <span>69°40′ N</span>
+        </div>
+        <svg class="geo-map" viewBox="0 0 280 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <pattern id="geo-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="#9fb3bf" stroke-opacity=".12"/>
+            </pattern>
+          </defs>
+          <rect width="280" height="140" fill="url(#geo-grid)"/>
+          <path d="M12 118 C58 100 88 114 120 94 C154 74 196 82 268 44" fill="none" stroke="#a9bcc7" stroke-opacity=".38" stroke-dasharray="2 7"/>
+          <path d="M8 36 C54 20 84 40 112 30 C146 18 190 28 228 12" fill="none" stroke="#a9bcc7" stroke-opacity=".16"/>
+          <circle cx="178" cy="72" r="28" fill="none" stroke="#a9bcc7" stroke-opacity=".3"/>
+          <circle class="geo-ping" cx="178" cy="72" r="28" fill="none" stroke="#c6d5dd" stroke-opacity=".5"/>
+          <circle cx="178" cy="72" r="4" fill="#e1ebf0"/>
+          <text x="190" y="66" fill="#c6d5dd" fill-opacity=".8" font-family="Inter, sans-serif" font-size="7" letter-spacing="1">К-141</text>
+          <path d="M178 44 L178 58 M178 86 L178 100 M150 72 L164 72 M192 72 L206 72" stroke="#a9bcc7" stroke-opacity=".35"/>
+          <text x="14" y="132" fill="#9fb3bf" fill-opacity=".65" font-family="Inter, sans-serif" font-size="7" letter-spacing="2">БАРЕНЦЕВО МОРЕ</text>
+        </svg>
+        <div class="geo-depth">
+          <div class="geo-depth__head">
+            <span>Глубина</span>
+            <strong>108 м</strong>
+          </div>
+          <div class="geo-depth__track"><span></span></div>
+          <div class="geo-depth__ticks">
+            <span>0</span>
+            <span>дно</span>
+          </div>
+        </div>
+      </aside>
       <div class="slide__inner">
         <div class="slide__content">
           <p class="slide__kicker reveal" style="--d:.18s">Глава 03 · Хроника</p>
@@ -230,8 +268,8 @@
         <div class="slide__content">
           <p class="slide__kicker reveal" style="--d:.18s">Глава 05 · Девятый отсек</p>
           <h1 class="slide__title">Девятый<br><span class="t-steel">отсек</span></h1>
-          <p class="slide__lead">23 подводника выжили после взрыва.</p>
-          <p class="slide__text reveal">Они оказались в кромешной тьме, без связи и надежды на спасение. Но они продолжали бороться.</p>
+          <p class="slide__lead slide__lead--quote">«Всем привет. Здесь темно,<br>но есть надежда, что кто-то прочитает»</p>
+          <p class="slide__text reveal">Записка старшего мичмана Дмитрия Колесникова. 23 подводника выжили после взрыва. Они оказались в кромешной тьме, без связи и надежды на спасение. Но они продолжали бороться.</p>
           <div class="slide__meta reveal">
             <span class="meta-tag">Девятый отсек</span>
             <span class="meta-line" aria-hidden="true"></span>
@@ -242,6 +280,11 @@
     </section>
 
     <section class="slide slide--reverse" data-chapter="06 · Спасение" data-theme="history" data-transition="soft" aria-label="Глава 6" aria-hidden="true">
+      <div class="slide__sonar" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
       <div class="tragedy-beam" aria-hidden="true"><span></span></div>
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -292,6 +335,11 @@
     </section>
 
     <section class="slide" data-chapter="07 · Помощь извне" data-theme="history" data-transition="soft" aria-label="Глава 7" aria-hidden="true">
+      <div class="slide__sonar" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <g fill="none" stroke="#a9bcc7" stroke-opacity=".34">
@@ -345,6 +393,11 @@
     </section>
 
     <section class="slide slide--reverse" data-chapter="08 · Причины" data-theme="memorial" data-transition="glitch" aria-label="Глава 8" aria-hidden="true">
+      <div class="slide__sonar" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
       <div class="slide__visual" aria-hidden="true">
         <svg class="visual" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
@@ -388,6 +441,7 @@
       <div class="slide__photo slide__photo--contain" style="--photo: url('images/kursk-4.jpg')" aria-hidden="true">
         <img src="images/kursk-4.jpg" alt="" decoding="async">
       </div>
+      <div class="memory-dots" id="memory-dots" aria-hidden="true"></div>
       <div class="slide__inner">
         <div class="slide__content">
           <p class="slide__kicker reveal" style="--d:.18s">Глава 09 · Память</p>
@@ -403,6 +457,8 @@
       </div>
     </section>
   </main>
+
+  <div class="dust-overlay" id="dust-overlay" aria-hidden="true"></div>
 
   <div class="hud">
     <button class="nav-btn" id="prev" type="button" aria-label="Предыдущая глава">
