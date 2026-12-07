@@ -634,7 +634,7 @@ body.theme-explosion .atmosphere__theme {
 
 .memory-dots.is-fading span {
   animation: dotOut .5s ease-in forwards;
-  animation-delay: calc(var(--i, 0) * .296s);
+  animation-delay: calc(var(--i, 0) * .102s);
 }
 
 .memory-dots.is-hidden {
